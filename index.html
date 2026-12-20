@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[Your Name] — Portfolio</title>
+  <title>★ [Your Name] :: personal archive ★</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-obsidian: #09080a;
-      --card-velvet: #120e12;
-      --wine-dark: #4a0814;
-      --wine-crimson: #9e1b32;
-      --wine-glow: rgba(158, 27, 50, 0.25);
-      --silver-bright: #e5e5ea;
-      --silver-muted: #9898a0;
-      --border-subtle: #271a20;
+      --bg-void: #070608;
+      --card-dark: #110d10;
+      --paper-scrap: #1a1317;
+      --wine-deep: #4a0714;
+      --wine-bright: #a81c36;
+      --silver: #e6e6eb;
+      --silver-dim: #96949e;
+      --border-metal: #382830;
     }
 
     * {
@@ -24,182 +24,506 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      max-width: 720px;
-      margin: 60px auto;
-      padding: 0 24px;
-      line-height: 1.7;
-      color: var(--silver-bright);
-      background-color: var(--bg-obsidian);
-      background-image: radial-gradient(circle at 50% 0%, #24070e 0%, var(--bg-obsidian) 65%);
-      min-height: 100vh;
+      background-color: var(--bg-void);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(120, 15, 35, 0.25) 0%, transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      color: var(--silver);
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px 15px 60px;
+      cursor: crosshair;
     }
 
     ::selection {
-      background: var(--wine-crimson);
+      background: var(--wine-bright);
       color: #fff;
     }
 
-    header {
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 24px;
-      margin-bottom: 32px;
+    /* Top Marquee Ticker */
+    .marquee-bar {
+      max-width: 960px;
+      margin: 0 auto 15px;
+      background: var(--wine-deep);
+      border: 1px solid var(--wine-bright);
+      color: var(--silver);
+      padding: 4px 10px;
+      font-family: 'VT323', monospace;
+      font-size: 17px;
+      letter-spacing: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+      box-shadow: 0 0 15px rgba(168, 28, 54, 0.3);
     }
 
-    h1 {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      margin: 0 0 8px 0;
-      color: var(--silver-bright);
-      text-shadow: 0 2px 15px var(--wine-glow);
+    .marquee-text {
+      display: inline-block;
+      animation: scroll-left 28s linear infinite;
     }
 
-    .subtitle {
-      color: var(--wine-crimson);
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin: 0 0 16px 0;
+    @keyframes scroll-left {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
     }
 
-    .bio {
-      color: var(--silver-muted);
-      font-weight: 300;
-      margin: 0;
-      font-size: 1.02rem;
+    /* Main Scrapbook Container */
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 22px;
+      align-items: start;
     }
 
-    .card {
-      background: var(--card-velvet);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--wine-dark);
-      border-radius: 6px;
+    @media (max-width: 780px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Header Banner */
+    .site-header {
+      grid-column: 1 / -1;
+      background: linear-gradient(180deg, #170d12 0%, #0d090b 100%);
+      border: 1px solid var(--border-metal);
       padding: 24px 28px;
-      margin: 24px 0;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
     }
 
-    .card:hover {
+    .site-header::before {
+      content: "✦ ⋆ ˚｡⋆ ✧";
+      position: absolute;
+      top: 8px;
+      right: 14px;
+      color: var(--wine-bright);
+      font-size: 14px;
+      letter-spacing: 3px;
+    }
+
+    .site-title {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 3.6rem;
+      font-weight: 400;
+      margin: 0;
+      line-height: 1;
+      color: var(--silver);
+      text-shadow: 2px 2px 0px var(--wine-deep), 0 0 20px rgba(168, 28, 54, 0.6);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs a {
+      background: var(--paper-scrap);
+      border: 1px solid var(--border-metal);
+      color: var(--silver);
+      text-decoration: none;
+      padding: 5px 12px;
+      font-family: 'VT323', monospace;
+      font-size: 17px;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+
+    .nav-tabs a:hover {
+      background: var(--wine-bright);
+      color: #fff;
+      border-color: var(--silver);
       transform: translateY(-2px);
-      border-color: var(--wine-crimson);
-      box-shadow: 0 12px 35px var(--wine-glow);
     }
 
-    h2 {
-      font-family: 'Cinzel', Georgia, serif;
-      font-size: 1.2rem;
-      letter-spacing: 0.08em;
-      color: var(--silver-bright);
-      margin-top: 0;
-      margin-bottom: 16px;
+    /* Left Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Polaroid Frame */
+    .polaroid {
+      background: #dedbe0;
+      color: #111;
+      padding: 12px 12px 28px 12px;
+      transform: rotate(-2deg);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.85);
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 85px;
+      height: 22px;
+      background: rgba(168, 28, 54, 0.55);
+      border-left: 1px dashed rgba(255,255,255,0.3);
+      border-right: 1px dashed rgba(255,255,255,0.3);
+    }
+
+    .polaroid-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #140c10;
+      border: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--silver-dim);
+      text-align: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .polaroid-caption {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.6rem;
+      text-align: center;
+      margin-top: 10px;
+      color: #1a080c;
+    }
+
+    /* Widget Boxes */
+    .widget-box {
+      background: var(--card-dark);
+      border: 1px solid var(--border-metal);
+      padding: 14px;
+      position: relative;
+      box-shadow: 4px 4px 0px var(--wine-deep);
+    }
+
+    .widget-header {
+      background: var(--wine-deep);
+      color: var(--silver);
+      font-family: 'VT323', monospace;
+      font-size: 17px;
+      padding: 2px 8px;
+      margin: -14px -14px 12px -14px;
+      border-bottom: 1px solid var(--border-metal);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Spinning Vinyl Record Widget */
+    .turntable {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
     }
 
-    h2 span.symbol {
-      color: var(--wine-crimson);
-      font-size: 1.1rem;
+    .vinyl {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: 
+        radial-gradient(circle, var(--wine-bright) 0%, var(--wine-bright) 18%, #111 19%, #1f1f24 21%, #0a0a0c 40%, #1c1c21 42%, #0a0a0c 65%, #222 100%);
+      border: 2px solid var(--silver-dim);
+      position: relative;
+      flex-shrink: 0;
+      animation: spin 5s linear infinite;
+      box-shadow: 0 0 12px rgba(0,0,0,0.9);
     }
 
-    ul {
+    .vinyl::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: var(--bg-void);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .track-info {
+      font-size: 11px;
+    }
+
+    .track-title {
+      color: var(--silver);
+      font-weight: 700;
+      display: block;
+    }
+
+    .track-artist {
+      color: var(--wine-bright);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* 2000s Blinkies */
+    .blinkie-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .blinkie {
+      font-family: 'VT323', monospace;
+      font-size: 15px;
+      text-align: center;
+      padding: 3px 6px;
+      border: 1px solid var(--silver-dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .blinkie-1 {
+      background: #000;
+      color: var(--wine-bright);
+      border-color: var(--wine-bright);
+      animation: pulse-border 1.5s infinite alternate;
+    }
+
+    .blinkie-2 {
+      background: linear-gradient(90deg, #1a060b, #4a0714, #1a060b);
+      color: var(--silver);
+    }
+
+    .blinkie-3 {
+      background: #141418;
+      color: #c5c5d0;
+      border-style: dashed;
+    }
+
+    @keyframes pulse-border {
+      from { box-shadow: inset 0 0 4px var(--wine-bright); }
+      to { box-shadow: inset 0 0 12px var(--wine-bright); color: #fff; }
+    }
+
+    /* Main Content Scrapbook Cards */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .dossier-card {
+      background: var(--paper-scrap);
+      border: 1px solid var(--border-metal);
+      padding: 22px;
+      position: relative;
+      box-shadow: 6px 6px 0px rgba(74, 7, 20, 0.6);
+      margin-top: 18px;
+    }
+
+    .dossier-tab {
+      position: absolute;
+      top: -23px;
+      left: -1px;
+      background: var(--wine-deep);
+      border: 1px solid var(--border-metal);
+      border-bottom: none;
+      padding: 2px 14px;
+      font-family: 'VT323', monospace;
+      font-size: 16px;
+      color: var(--silver);
+    }
+
+    .intro-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed var(--border-metal);
+      padding: 12px;
+      margin-top: 14px;
+      font-size: 12px;
+    }
+
+    .intro-stats span {
+      color: var(--wine-bright);
+      font-weight: bold;
+    }
+
+    .scrap-section {
+      background: var(--card-dark);
+      border: 1px solid var(--border-metal);
+      padding: 20px 24px;
+      position: relative;
+    }
+
+    .scrap-section h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--silver);
+      margin: 0 0 14px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--wine-deep);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .scrap-section h2 span {
+      font-family: 'VT323', monospace;
+      font-size: 15px;
+      color: var(--wine-bright);
+      font-weight: normal;
+    }
+
+    ul.archive-list {
       list-style: none;
       padding: 0;
       margin: 0;
     }
 
-    li {
-      position: relative;
+    ul.archive-list li {
+      margin-bottom: 14px;
       padding-left: 18px;
-      margin-bottom: 12px;
-      color: var(--silver-muted);
+      position: relative;
     }
 
-    li:last-child {
+    ul.archive-list li:last-child {
       margin-bottom: 0;
     }
 
-    li::before {
-      content: "✦";
+    ul.archive-list li::before {
+      content: "†";
       position: absolute;
       left: 0;
-      color: var(--wine-crimson);
-      font-size: 0.8rem;
-      top: 2px;
-    }
-
-    strong {
-      color: var(--silver-bright);
-      font-weight: 600;
+      color: var(--wine-bright);
     }
 
     a {
-      color: var(--silver-bright);
+      color: var(--silver);
       text-decoration: none;
-      border-bottom: 1px solid var(--wine-crimson);
-      padding-bottom: 1px;
-      transition: color 0.2s ease, background-color 0.2s ease;
-    }
+      border-bottom: 1px dashed var(--wine-bright);
+      transition: 0.2s;
+      }
+a:hover {
+background: var(--wine-bright);
+color: #fff;
+}
+/* Band Tag Cloud */
+.band-wall {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+margin-top: 8px;
+}
+.band-tag {
+background: #0b090c;
+border: 1px solid var(--border-metal);
+color: var(--silver-dim);
+padding: 2px 7px;
+font-size: 11px;
+transition: 0.2s;
+}
+.band-tag:hover {
+border-color: var(--wine-bright);
+color: var(--silver);
+transform: rotate(-2deg);
+}
+/* Footer */
+footer {
+grid-column: 1 / -1;
+text-align: center;
+margin-top: 15px;
+padding-top: 15px;
+border-top: 1px dashed var(--border-metal);
+font-family: 'VT323', monospace;
+font-size: 17px;
+color: var(--silver-dim);
+}
 
-    a:hover {
-      color: #fff;
-      background-color: var(--wine-dark);
-    }
 
-    footer {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.9rem;
-      color: var(--silver-muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-  </style>
-</head>
-<body>
+★ WELCOME TO MY DIGITAL ARCHIVE ★ CURRENTLY SPINNING: THE SMASHING PUMPKINS // EVANESCENCE // PIERCE THE VEIL // MUSE // GLARE // NIRVANA ★ JAKARTA, ID ★ IBDP HL SURVIVOR ★
 
-  <header>
-    <h1>Tanisha Pandey</h1>
-    <p class="subtitle">IBDP HL (Physics &bull; Chem &bull; Math) &nbsp;//&nbsp; Musician &nbsp;//&nbsp; Visual Artist &nbsp;//&nbsp; Performer</p>
-    <p class="bio">Based in Jakarta. Decoding the laws of the universe by day; chasing shadows, sound, and stage lights by night. An archive of things I build, capture, and compose.</p>
-  </header>
+[Your Name]
 
-  <div class="card">
-    <h2><span class="symbol">⚗</span> STEM &amp; Theory</h2>
-    <ul>
-      <li><strong>[Project / IA Title]:</strong> Short 1-sentence summary of what you engineered, tested, or decoded.</li>
-      <li><strong>[Essay / Competition]:</strong> Short 1-sentence summary of your research or theoretical work.</li>
-    </ul>
-  </div>
+est. 2008 // physics, distortion pedals & midnight essays
 
-  <div class="card">
-    <h2><span class="symbol">☾</span> Visuals &amp; Prose</h2>
-    <ul>
-      <li><strong>Photography:</strong> <a href="[Link to Google Drive / Instagram / Behance]">Enter the Gallery</a> &mdash; Curated frames, low-light studies, and visual storytelling.</li>
-      <li><strong>Art &amp; Sketches:</strong> <a href="[Link]">View the Sketchbook</a> &mdash; Ink, charcoal, and mixed-media pieces.</li>
-      <li><strong>Writing:</strong> <a href="[Link to Substack / Medium / Google Doc]">Read the Archives</a> &mdash; Essays, critical thoughts, and late-night prose.</li>
-    </ul>
-  </div>
 
-  <div class="card">
-    <h2><span class="symbol">🗡</span> Sound &amp; Stage</h2>
-    <ul>
-      <li><strong>Music (Guitar, Bass, Keys, Vocals):</strong> <a href="[Link to Unlisted YouTube / SoundCloud]">Listen to Recordings</a> &mdash; Demos, covers, and original tracks.</li>
-      <li><strong>Acting &amp; Live Performance:</strong> <a href="[Link to Performance Reel]">Watch the Reel</a> &mdash; Highlights from the stage and spotlight.</li>
-    </ul>
-  </div>
 
-  <footer>
-    <div><strong>Summon me:</strong> <a href="mailto:you@email.com">you@email.com</a></div>
-    <div>Instagram: <a href="https://instagram.com" target="_blank">@yourhandle</a></div>
-  </footer>
+01. STEM
+02. Visuals
+03. Sound & Stage
+04. Mail
 
-</body>
-</html>
+🐈‍⬛
+[insert grainy flash photo or mirror selfie here]
+
+in my element ⋆˚🐾˖°
+NOW SPINNING.MP3
+[ ▶ || ]
+
+
+
+
+Mayonaise / Falling Away
+Smashing Pumpkins
+SIDE A • 33 RPM
+
+
+STATUS & BLINKIES
+✖
+
+
+✦ powered by caffeine & vinyl ✦
+IBDP: Physics • Chem • Math HL
+guitar // bass // keys // vocals
+
+CD CASE / ROTATION
+💿
+
+
+The Smashing Pumpkins
+Evanescence
+Pierce The Veil
+Muse
+Nirvana
+Glare
+Elder
+Blur
+Deftones
+My Bloody Valentine
+
+
+FILE_00 // ABOUT_ME.TXT
+Hey, I'm [Your Name]. Based in Jakarta. By day I'm decoding thermodynamics, calculus, and chemical reactions; by night I'm recording messy demos, taking low-light photos, and chasing stage lights. Consider this my personal corner of the web—part lab notebook, part mixtape.
+LOCATION: Jakarta, ID
+CURRENTLY: Grade 11 IBDP
+MOOD: Nocturnal / Overcaffeinated
+CONTACT: you@email.com
+
+⚗ 01. STEM & Theory [LAB_NOTES]
+• Short 1-sentence summary of what you engineered, tested, or decoded in Physics, Chemistry, or Math.
+• Short 1-sentence summary of your research paper, olympiad, or theoretical work.
+☾ 02. Visuals & Zines [DARKROOM]
+• Open Contact Sheet → — 35mm-inspired frames, moody portraits, and concert/street photography.
+• Flip Through Sketchbook → — Charcoal studies, ink illustrations, and mixed-media pages.
+• Read the Zine → — Late-night cultural commentary, essays, and creative prose.
+🗡 03. Sound & Stage [TRACKLIST]
+• Play Demo Tape → — Fuzz-heavy covers, bedroom recordings, and original riffs.
+• Watch Stage Reel → — Live theater, dramatic monologues, and performance highlights.
+© 2026 [Your Name] • Hand-coded in the dark • Best viewed with headphones on
+
+Find me elsewhere: Instagram (@yourhandle) • Email
