@@ -1,12 +1,15 @@
-  <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>[Your Name] // ARCHIVE.EXE</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;600;700&family=VT323&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --bg-obsidian: #09080a;
@@ -27,14 +30,13 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', sans-serif;
       margin: 0;
       padding: 30px 16px 60px;
       line-height: 1.6;
       color: var(--silver-bright);
       background-color: var(--bg-obsidian);
-      /* Subtle grunge grid + radial crimson glow */
-      background-image: 
+      background-image:
         radial-gradient(circle at 50% 0%, #2b0710 0%, transparent 65%),
         linear-gradient(rgba(158, 27, 50, 0.06) 1px, transparent 1px),
         linear-gradient(90deg, rgba(158, 27, 50, 0.06) 1px, transparent 1px);
@@ -42,7 +44,6 @@
       min-height: 100vh;
     }
 
-    /* Subtle CRT scanline overlay */
     body::after {
       content: "";
       position: fixed;
@@ -63,81 +64,51 @@
       color: #fff;
     }
 
-    /* Main 2000s Scrapbook Container */
-    .wrapper {
+    .window {
       max-width: 960px;
       margin: 0 auto;
       border: 1px solid var(--border-subtle);
-      background: rgba(14, 10, 13, 0.92);
+      background: rgba(14, 10, 13, 0.94);
       box-shadow: 0 0 45px rgba(0, 0, 0, 0.9), 0 0 20px var(--wine-glow);
       position: relative;
+      overflow: hidden;
     }
 
-    /* Top Retro Browser Bar */
-    .top-bar {
-      background: linear-gradient(90deg, var(--wine-dark), #1f090f);
-      border-bottom: 1px solid var(--wine-crimson);
-      padding: 6px 14px;
+    .title-bar {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      padding: 7px 14px;
+      background: linear-gradient(90deg, var(--wine-dark), #1f090f);
+      border-bottom: 1px solid var(--wine-crimson);
       font-family: 'VT323', monospace;
       font-size: 1.05rem;
       letter-spacing: 0.08em;
-      color: var(--silver-bright);
     }
 
-    .win-controls span {
-      display: inline-block;
-      border: 1px solid var(--silver-muted);
-      padding: 0 5px;
-      margin-left: 3px;
-      font-size: 0.85rem;
-      background: var(--bg-obsidian);
-    }
-
-    /* Scrolling Marquee Ticker */
-    .ticker-wrap {
-      background: #0d090b;
-      border-bottom: 1px dashed var(--border-subtle);
-      padding: 6px 0;
+    .marquee-bar {
       overflow: hidden;
       white-space: nowrap;
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.8rem;
+      padding: 7px 0;
+      background: #0d090b;
+      border-bottom: 1px dashed var(--border-subtle);
       color: var(--silver-muted);
+      font: 0.78rem 'Courier Prime', monospace;
     }
 
-    .ticker-text {
+    .marquee-text {
       display: inline-block;
       padding-left: 100%;
       animation: marquee 28s linear infinite;
     }
 
-    .ticker-text span {
-      color: var(--wine-bright);
-      margin: 0 10px;
-    }
-
     @keyframes marquee {
-      0%   { transform: translate(0, 0); }
-      100% { transform: translate(-100%, 0); }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
 
-    /* Header Section */
     header {
       padding: 32px 28px 24px;
       border-bottom: 1px dashed var(--border-subtle);
-      position: relative;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .header-main {
-      flex: 1 1 520px;
     }
 
     h1 {
@@ -145,9 +116,8 @@
       font-size: 2.6rem;
       font-weight: 700;
       letter-spacing: 0.06em;
-      margin: 0 0 6px 0;
-      color: var(--silver-bright);
-      text-shadow: 2px 2px 0px var(--wine-dark), 0 0 18px var(--wine-glow);
+      margin: 0 0 6px;
+      text-shadow: 2px 2px 0 var(--wine-dark), 0 0 18px var(--wine-glow);
     }
 
     .subtitle {
@@ -157,7 +127,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      margin: 0 0 14px 0;
+      margin: 0 0 14px;
     }
 
     .bio {
@@ -168,243 +138,74 @@
       max-width: 580px;
     }
 
-    /* Polaroid / ID Badge in Header */
-    .polaroid-badge {
-      background: #1c161a;
-      border: 1px solid var(--border-subtle);
-      padding: 10px 10px 16px;
-      width: 190px;
-      transform: rotate(2.5deg);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
-      position: relative;
-      text-align: center;
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.75rem;
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dotted var(--border-subtle);
       color: var(--silver-muted);
+      font: 0.72rem 'Courier Prime', monospace;
     }
 
-    /* Masking Tape Effect */
-    .tape {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-3deg);
-      width: 75px;
-      height: 20px;
-      background: var(--tape-color);
-      border-left: 1px dashed rgba(255,255,255,0.15);
-      border-right: 1px dashed rgba(255,255,255,0.15);
-      backdrop-filter: blur(1px);
-    }
-
-    .polaroid-screen {
-      background: #09080a;
-      border: 1px solid var(--wine-dark);
-      padding: 14px 8px;
-      margin-bottom: 8px;
-      color: var(--silver-bright);
-    }
-
-    .polaroid-screen .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: var(--wine-bright);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--wine-bright);
-      margin-right: 5px;
-    }
-
-    /* Two-Column Girlblogger Grid */
-    .blog-grid {
+    .layout {
       display: grid;
-      grid-template-columns: 270px 1fr;
+      grid-template-columns: 230px minmax(0, 1fr);
       gap: 24px;
       padding: 24px 28px;
     }
 
-    @media (max-width: 780px) {
-      .blog-grid {
-        grid-template-columns: 1fr;
-      }
-      .polaroid-badge {
-        transform: rotate(0deg);
-        width: 100%;
-      }
-    }
-
-    /* Sidebar Widgets */
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 18px;
     }
 
+    .turntable-box,
     .widget {
+      padding: 16px;
       background: var(--card-velvet);
       border: 1px solid var(--border-subtle);
-      padding: 16px;
-      position: relative;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
     }
 
-    .widget-title {
-      font-family: 'VT323', monospace;
-      font-size: 1.2rem;
-      letter-spacing: 0.08em;
-      color: var(--silver-bright);
-      background: var(--wine-dark);
-      padding: 3px 10px;
-      margin: -16px -16px 14px -16px;
-      border-bottom: 1px solid var(--wine-crimson);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* Spinning Vinyl Record Widget */
-    .vinyl-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .turntable-box {
       text-align: center;
+      color: var(--silver-muted);
+      font-size: 0.82rem;
     }
 
-    .vinyl-disc {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      background: 
-        radial-gradient(circle, var(--bg-obsidian) 14%, var(--wine-crimson) 15%, var(--wine-dark) 34%, #111 35%, #1d1d22 48%, #0c0c0e 50%, #1d1d22 65%, #0c0c0e 67%, #18181c 100%);
+    .turntable-box p {
+      margin: 8px 0 0;
+    }
+
+    .vinyl {
+      width: 132px;
+      aspect-ratio: 1;
+      margin: 16px auto;
       border: 2px solid #2c2428;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        var(--bg-obsidian) 0 7%,
+        var(--wine-bright) 7.5% 10%,
+        var(--wine-dark) 10.5% 22%,
+        #111 22.5% 24%,
+        #242126 24.5% 38%,
+        #0c0c0e 38.5% 40%,
+        #242126 40.5% 55%,
+        #0c0c0e 55.5% 57%,
+        #18181c 57.5% 100%
+      );
       box-shadow: 0 0 18px rgba(0, 0, 0, 0.9), 0 0 12px var(--wine-glow);
       animation: spin 7s linear infinite;
-      margin-bottom: 12px;
-      position: relative;
-    }
-
-    .vinyl-disc::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 45%, rgba(255,255,255,0.08) 100%);
     }
 
     @keyframes spin {
       100% { transform: rotate(360deg); }
     }
 
-    .track-info {
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.8rem;
-      color: var(--silver-bright);
-    }
-
-    .track-sub {
-      font-size: 0.72rem;
-      color: var(--silver-muted);
-      margin-top: 2px;
-    }
-
-    /* Band / CD Rotation Tags */
-    .band-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .band-tag {
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.74rem;
-      background: #1b1318;
-      border: 1px dashed var(--wine-crimson);
-      color: var(--silver-bright);
-      padding: 3px 7px;
-      transition: all 0.2s ease;
-    }
-
-    .band-tag:hover {
-      background: var(--wine-dark);
-      transform: translateY(-1px);
-    }
-
-    /* Scrapbook Notes / Currently */
-    .mini-stats {
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.78rem;
-      color: var(--silver-muted);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .mini-stats li {
-      margin-bottom: 7px;
-      padding-left: 0;
-      border-bottom: 1px dotted #281a20;
-      padding-bottom: 4px;
-    }
-
-    .mini-stats li::before {
-      content: none;
-    }
-
-    .mini-stats strong {
-      color: var(--wine-bright);
-    }
-
-    /* 2000s 88x31 Pixel Stamps */
-    .stamp-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .pixel-stamp {
-      font-family: 'VT323', monospace;
-      font-size: 0.82rem;
-      text-align: center;
-      padding: 4px 2px;
-      border: 1px solid var(--silver-muted);
-      background: linear-gradient(180deg, #2b0912 0%, #0d080a 100%);
-      color: var(--silver-bright);
-      letter-spacing: 0.05em;
-      user-select: none;
-    }
-
-    .pixel-stamp.alt {
-      background: linear-gradient(180deg, #1f1d24 0%, #09080a 100%);
-      border-color: var(--wine-crimson);
-    }
-
-    /* Main Content Cards (Scrapbook Entries) */
-    .main-feed {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--card-velvet);
-      border: 1px solid var(--border-subtle);
-    .card {
-      background: var(--card-velvet);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--wine-crimson);
-      padding: 22px 24px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
-      position: relative;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--wine-bright);
-      box-shadow: 0 12px 35px var(--wine-glow);
-    }
     .card-meta {
       font-family: 'Courier Prime', monospace;
       font-size: 0.72rem;
@@ -415,240 +216,357 @@
       border-bottom: 1px dashed var(--border-subtle);
       padding-bottom: 5px;
     }
-h2 {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 1.25rem;
-  letter-spacing: 0.08em;
-  color: var(--silver-bright);
-  margin-top: 4px;
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-h2 span.symbol {
-  color: var(--wine-bright);
-  font-size: 1.15rem;
-}
-.card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.card li {
-  position: relative;
-  padding-left: 20px;
-  margin-bottom: 12px;
-  color: var(--silver-muted);
-  font-size: 0.95rem;
-}
-.card li:last-child {
-  margin-bottom: 0;
-}
-.card li::before {
-  content: "✦";
-  position: absolute;
-  left: 0;
-  color: var(--wine-bright);
-  font-size: 0.85rem;
-  top: 1px;
-}
-strong {
-  color: var(--silver-bright);
-  font-weight: 600;
-}
-a {
-  color: var(--silver-bright);
-  text-decoration: none;
-  border-bottom: 1px dashed var(--wine-bright);
-  padding-bottom: 1px;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-a:hover {
-  color: #fff;
-  background-color: var(--wine-dark);
-  border-bottom-style: solid;
-}
-/* CD Jewel Case Strip at Bottom of Feed */
-.cd-shelf {
-  background: #140f13;
-  border: 1px dashed var(--border-subtle);
-  padding: 14px 18px;
-  font-family: 'Courier Prime', monospace;
-  font-size: 0.8rem;
-  color: var(--silver-muted);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.cd-jewel {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    #2b2629,
-    #9e1b32,
-    #e5e5ea,
-    #4a0814,
-    #9898a0,
-    #9e1b32,
-    #2b2629
-  );
-  border: 2px solid var(--silver-muted);
-  position: relative;
-  box-shadow: 0 0 10px rgba(0,0,0,0.8);
-}
-.cd-jewel::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--bg-obsidian);
-  border: 1px solid var(--silver-muted);
-}
-/* Footer */
-footer {
-  padding: 18px 28px;
-  border-top: 1px solid var(--border-subtle);
-  background: #0c090b;
-  font-family: 'Courier Prime', monospace;
-  font-size: 0.85rem;
-  color: var(--silver-muted);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-</style>
 
-<div class="window">
-  <div class="title-bar">
-    <span>C:\USERS\JAKARTA\PORTFOLIO_V2.HTML</span>
-    <span>_□✕</span>
-  </div>
+    .widget ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      color: var(--silver-muted);
+      font: 0.82rem 'Courier Prime', monospace;
+    }
 
-  <div class="marquee-bar">
-    NOW PLAYING: THE SMASHING PUMPKINS • EVANESCENCE • PIERCE THE VEIL • MUSE • NIRVANA • BLUR • ELDER • GLARE ✦ WELCOME TO MY DIGITAL ARCHIVE • BEST VIEWED AT NIGHT WITH HEADPHONES ON ✦
-  </div>
+    .widget li {
+      padding: 5px 0;
+      border-bottom: 1px dotted #281a20;
+    }
 
-  <header>
-    <h1>[Your Name]</h1>
-    <p class="subtitle">IBDP HL (Physics • Chem • Math) // Musician // Visual Artist // Performer</p>
-    <p class="bio">Based in Jakarta. Decoding the laws of the universe by day; chasing shadows, distorted guitars, sound, and stage lights by night. An archive of things I build, capture, and compose.</p>
-    <div class="status-bar">
-      <span>STATUS: ONLINE</span>
-      <span>MOOD: MELANCHOLIC // LOUD</span>
-      <span>EST. 2000s WEB REVIVAL</span>
+    .badges {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .badges span {
+      padding: 5px 3px;
+      border: 1px solid var(--silver-muted);
+      background: linear-gradient(180deg, #2b0912, #0d080a);
+      color: var(--silver-bright);
+      text-align: center;
+      font: 0.78rem 'VT323', monospace;
+    }
+
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--card-velvet);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--wine-crimson);
+      padding: 22px 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--wine-bright);
+      box-shadow: 0 12px 35px var(--wine-glow);
+    }
+
+    h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: var(--silver-bright);
+      margin: 4px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 span.symbol {
+      color: var(--wine-bright);
+      font-size: 1.15rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .card li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 12px;
+      color: var(--silver-muted);
+      font-size: 0.95rem;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--wine-bright);
+      font-size: 0.85rem;
+      top: 1px;
+    }
+
+    strong {
+      color: var(--silver-bright);
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--silver-bright);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--wine-bright);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    a:hover {
+      color: #fff;
+      background-color: var(--wine-dark);
+      border-bottom-style: solid;
+    }
+
+    .cd-shelf {
+      background: #140f13;
+      border: 1px dashed var(--border-subtle);
+      padding: 14px 18px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.8rem;
+      color: var(--silver-muted);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cd-jewel {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        #2b2629,
+        #9e1b32,
+        #e5e5ea,
+        #4a0814,
+        #9898a0,
+        #9e1b32,
+        #2b2629
+      );
+      border: 2px solid var(--silver-muted);
+      position: relative;
+      box-shadow: 0 0 10px rgba(0,0,0,0.8);
+    }
+
+    .cd-jewel::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--silver-muted);
+    }
+
+    footer {
+      padding: 18px 28px;
+      border-top: 1px solid var(--border-subtle);
+      background: #0c090b;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.85rem;
+      color: var(--silver-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      body {
+        padding: 14px 10px 30px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
+      }
+
+      header {
+        padding: 26px 18px 20px;
+      }
+
+      h1 {
+        font-size: clamp(1.8rem, 8vw, 2.6rem);
+      }
+
+      footer {
+        padding: 16px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="window">
+
+    <div class="title-bar">
+      <span>C:\USERS\JAKARTA\PORTFOLIO_V2.HTML</span>
+      <span>_□✕</span>
     </div>
-  </header>
 
-  <main class="layout">
-    <aside class="sidebar">
-      <div class="turntable-box">
-        <div class="card-meta">
-          <span>TURNTABLE.WAV</span>
-          <span>33 RPM</span>
-        </div>
-        <div class="vinyl"></div>
-        <p><strong>Side A: Late Night Static</strong></p>
-        <p>Shoegaze / Alt-Rock / Grunge Mix</p>
+    <div class="marquee-bar">
+      <span class="marquee-text">
+        NOW PLAYING: THE SMASHING PUMPKINS • EVANESCENCE • PIERCE THE VEIL • MUSE • NIRVANA • BLUR • ELDER • GLARE ✦ WELCOME TO MY DIGITAL ARCHIVE • BEST VIEWED AT NIGHT WITH HEADPHONES ON ✦
+      </span>
+    </div>
+
+    <header>
+      <h1>[Your Name]</h1>
+      <p class="subtitle">IBDP HL (Physics • Chem • Math) // Musician // Visual Artist // Performer</p>
+      <p class="bio">Based in Jakarta. Decoding the laws of the universe by day; chasing shadows, distorted guitars, sound, and stage lights by night. An archive of things I build, capture, and compose.</p>
+
+      <div class="status-bar">
+        <span>STATUS: ONLINE</span>
+        <span>MOOD: MELANCHOLIC // LOUD</span>
+        <span>EST. 2000s WEB REVIVAL</span>
       </div>
+    </header>
 
-      <div class="widget">
-        <div class="card-meta">
-          <span>CD_CASE // ROTATION</span>
-          <span>[8]</span>
+    <main class="layout">
+      <aside class="sidebar">
+
+        <div class="turntable-box">
+          <div class="card-meta">
+            <span>TURNTABLE.WAV</span>
+            <span>33 RPM</span>
+          </div>
+
+          <div class="vinyl"></div>
+
+          <p><strong>Side A: Late Night Static</strong></p>
+          <p>Shoegaze / Alt-Rock / Grunge Mix</p>
         </div>
-        <ul>
-          <li>Smashing Pumpkins</li>
-          <li>Evanescence</li>
-          <li>Pierce The Veil</li>
-          <li>Muse</li>
-          <li>Nirvana</li>
-          <li>Blur</li>
-          <li>Elder</li>
-          <li>Glare</li>
-        </ul>
-      </div>
 
-      <div class="widget">
-        <div class="card-meta">
-          <span>FIELD_NOTES.TXT</span>
-          <span>✎</span>
+        <div class="widget">
+          <div class="card-meta">
+            <span>CD_CASE // ROTATION</span>
+            <span>[8]</span>
+          </div>
+
+          <ul>
+            <li>Smashing Pumpkins</li>
+            <li>Evanescence</li>
+            <li>Pierce The Veil</li>
+            <li>Muse</li>
+            <li>Nirvana</li>
+            <li>Blur</li>
+            <li>Elder</li>
+            <li>Glare</li>
+          </ul>
         </div>
-        <ul>
-          <li><strong>LOC:</strong> Jakarta, ID</li>
-          <li><strong>GEAR:</strong> Guitar, Bass, Keys</li>
-          <li><strong>MEDIUM:</strong> Ink, Charcoal, 35mm</li>
-          <li><strong>FUEL:</strong> Black coffee &amp; reverb</li>
-        </ul>
-      </div>
 
-      <div class="badges">
-        <span>CD-R READY</span>
-        <span>NO AI ART</span>
-        <span>MADE W/ HTML</span>
-        <span>ALT // GRUNGE</span>
-      </div>
-    </aside>
+        <div class="widget">
+          <div class="card-meta">
+            <span>FIELD_NOTES.TXT</span>
+            <span>✎</span>
+          </div>
 
-    <section class="feed">
-      <article class="card">
-        <div class="card-meta">
-          <span>ENTRY #001 // LAB_ARCHIVE</span>
-          <span>TAG: SCIENCE &amp; THEORY</span>
+          <ul>
+            <li><strong>LOC:</strong> Jakarta, ID</li>
+            <li><strong>GEAR:</strong> Guitar, Bass, Keys</li>
+            <li><strong>MEDIUM:</strong> Ink, Charcoal, 35mm</li>
+            <li><strong>FUEL:</strong> Black coffee &amp; reverb</li>
+          </ul>
         </div>
-        <h2><span class="symbol">⚗</span> STEM &amp; Theory</h2>
-        <ul>
-          <li><strong>[Project / IA Title]:</strong> Short 1-sentence summary of what you engineered, tested, or decoded.</li>
-          <li><strong>[Essay / Competition]:</strong> Short 1-sentence summary of your research or theoretical work.</li>
-        </ul>
-      </article>
 
-      <article class="card">
-        <div class="card-meta">
-          <span>ENTRY #002 // DARKROOM_ZINE</span>
-          <span>TAG: VISUALS &amp; PROSE</span>
+        <div class="badges">
+          <span>CD-R READY</span>
+          <span>NO AI ART</span>
+          <span>MADE W/ HTML</span>
+          <span>ALT // GRUNGE</span>
         </div>
-        <h2><span class="symbol">☾</span> Visuals &amp; Prose</h2>
-        <ul>
-          <li><strong>Photography:</strong> <a href="#">Enter the Gallery</a> — Curated frames, low-light studies, and visual storytelling.</li>
-          <li><strong>Art &amp; Sketches:</strong> <a href="#">View the Sketchbook</a> — Ink, charcoal, and mixed-media pieces.</li>
-          <li><strong>Writing:</strong> <a href="#">Read the Archives</a> — Essays, critical thoughts, and late-night prose.</li>
-        </ul>
-      </article>
 
-      <article class="card">
-        <div class="card-meta">
-          <span>ENTRY #003 // DEMO_TAPES</span>
-          <span>TAG: SOUND &amp; STAGE</span>
+      </aside>
+
+      <section class="feed">
+
+        <article class="card">
+          <div class="card-meta">
+            <span>ENTRY #001 // LAB_ARCHIVE</span>
+            <span>TAG: SCIENCE &amp; THEORY</span>
+          </div>
+
+          <h2><span class="symbol">⚗</span> STEM &amp; Theory</h2>
+
+          <ul>
+            <li><strong>[Project / IA Title]:</strong> Short 1-sentence summary of what you engineered, tested, or decoded.</li>
+            <li><strong>[Essay / Competition]:</strong> Short 1-sentence summary of your research or theoretical work.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span>ENTRY #002 // DARKROOM_ZINE</span>
+            <span>TAG: VISUALS &amp; PROSE</span>
+          </div>
+
+          <h2><span class="symbol">☾</span> Visuals &amp; Prose</h2>
+
+          <ul>
+            <li><strong>Photography:</strong> <a href="#">Enter the Gallery</a> — Curated frames, low-light studies, and visual storytelling.</li>
+            <li><strong>Art &amp; Sketches:</strong> <a href="#">View the Sketchbook</a> — Ink, charcoal, and mixed-media pieces.</li>
+            <li><strong>Writing:</strong> <a href="#">Read the Archives</a> — Essays, critical thoughts, and late-night prose.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span>ENTRY #003 // DEMO_TAPES</span>
+            <span>TAG: SOUND &amp; STAGE</span>
+          </div>
+
+          <h2><span class="symbol">🗡</span> Sound &amp; Stage</h2>
+
+          <ul>
+            <li><strong>Music (Guitar, Bass, Keys, Vocals):</strong> <a href="#">Listen to Recordings</a> — Demos, covers, and original tracks.</li>
+            <li><strong>Acting &amp; Live Performance:</strong> <a href="#">Watch the Reel</a> — Highlights from the stage and spotlight.</li>
+          </ul>
+        </article>
+
+        <div class="cd-shelf">
+          <div class="cd-jewel"></div>
+          <div>
+            <strong>MIX CD #04: "SHADOWS &amp; AMPLIFIERS"</strong><br>
+            Burned at 4x speed. Handle by the edges to avoid scratches.
+          </div>
         </div>
-        <h2><span class="symbol">🗡</span> Sound &amp; Stage</h2>
-        <ul>
-          <li><strong>Music (Guitar, Bass, Keys, Vocals):</strong> <a href="#">Listen to Recordings</a> — Demos, covers, and original tracks.</li>
-          <li><strong>Acting &amp; Live Performance:</strong> <a href="#">Watch the Reel</a> — Highlights from the stage and spotlight.</li>
-        </ul>
-      </article>
 
-      <div class="cd-shelf">
-        <div class="cd-jewel"></div>
-        <div>
-          <strong>MIX CD #04: "SHADOWS &amp; AMPLIFIERS"</strong><br>
-          Burned at 4x speed. Handle by the edges to avoid scratches.
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer>
-    <span>Summon me: <a href="mailto:you@email.com">you@email.com</a></span>
-    <span>Instagram: <a href="#">@yourhandle</a></span>
-    <span>© 2004–2026 ARCHIVE</span>
-  </footer>
-</div>
+    <footer>
+      <span>Summon me: <a href="mailto:you@email.com">you@email.com</a></span>
+      <span>Instagram: <a href="#">@yourhandle</a></span>
+      <span>© 2004–2026 ARCHIVE</span>
+    </footer>
+
+  </div>
+</body>
+</html>
