@@ -4,22 +4,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>[Your Name] // DIGITAL DIARY</title>
+<title>[Your Name]'s Room ♡</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Courier+Prime:wght@400;700&family=VT323&family=Special+Elite&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Quicksand:wght@400;500;600;700&family=Courier+Prime&family=Pacifico&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #09080a;
-  --panel: #151015;
-  --panel2: #20151c;
-  --wine: #4a0814;
-  --red: #9e1b32;
-  --bright: #d42646;
-  --silver: #e5e5ea;
-  --muted: #9898a0;
-  --border: #59303b;
-  --pink: #b77b8d;
+  --pink: #f6a9c8;
+  --pink-light: #ffe0ed;
+  --pink-dark: #d96e9c;
+  --lavender: #d9d0f5;
+  --blue: #c9e7fa;
+  --blue-dark: #83b8d9;
+  --cream: #fffaf2;
+  --white: #ffffff;
+  --text: #76566c;
+  --muted: #a68b9e;
+  --border: #e9b8d0;
+  --green: #b9d9b3;
+  --yellow: #fff0a9;
 }
 
 * {
@@ -28,117 +31,106 @@
 
 body {
   margin: 0;
-  padding: 30px 12px;
-  background-color: var(--bg);
-  color: var(--silver);
-  font-family: 'Courier Prime', monospace;
+  padding: 25px 12px;
+  background-color: #fceaf2;
+  background-image:
+    radial-gradient(#e9b8d0 0.8px, transparent 0.8px);
+  background-size: 14px 14px;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--text);
   font-size: 13px;
-}
-
-/* BACKGROUND DETAILS */
-
-.background-stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  overflow: hidden;
-  color: #7e5261;
-  font-size: 12px;
-}
-
-.background-stars span {
-  position: absolute;
 }
 
 .wrapper {
   max-width: 1050px;
   margin: auto;
-  border: 2px solid var(--border);
-  background: var(--bg);
-  box-shadow: 0 0 25px #000;
+  background: var(--cream);
+  border: 3px solid white;
+  outline: 1px solid var(--border);
+  box-shadow: 0 5px 25px rgba(177, 119, 153, 0.2);
 }
 
-/* TOP BROWSER BAR */
+/* WINDOWS TITLE BAR */
 
-.browser {
-  background: var(--wine);
-  border-bottom: 2px solid var(--bright);
-  padding: 8px 13px;
+.window-bar {
+  background: var(--pink);
+  color: white;
+  padding: 7px 12px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-family: 'VT323', monospace;
-  font-size: 18px;
-  letter-spacing: 1px;
+  font-size: 19px;
 }
 
-.browser-icons {
-  color: var(--silver);
+.window-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.window-controls span {
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  border: 1px solid white;
+  padding: 0 6px;
 }
 
 /* MARQUEE */
 
 .marquee {
-  background: var(--panel2);
-  border-bottom: 1px dashed var(--border);
+  background: var(--lavender);
+  color: #8874b5;
   padding: 7px;
   overflow: hidden;
   white-space: nowrap;
-  color: var(--muted);
+  border-bottom: 2px solid white;
+  font-family: 'VT323', monospace;
+  font-size: 19px;
 }
 
 .marquee span {
   display: inline-block;
   padding-left: 100%;
-  animation: scroll 28s linear infinite;
+  animation: scroll 25s linear infinite;
 }
 
 @keyframes scroll {
   to { transform: translateX(-100%); }
 }
 
-/* MAIN TITLE */
+/* HEADER */
 
 .hero {
+  padding: 28px 20px;
   text-align: center;
-  padding: 30px 15px 20px;
-  position: relative;
-  border-bottom: 1px dashed var(--border);
-  background-color: #100c11;
+  background: var(--pink-light);
+  border-bottom: 2px dashed white;
 }
 
 .hero h1 {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(35px, 7vw, 65px);
+  font-family: 'Pacifico', cursive;
+  color: var(--pink-dark);
+  font-size: clamp(35px, 7vw, 58px);
+  font-weight: 400;
   margin: 0;
-  color: var(--silver);
-  letter-spacing: 4px;
-  text-shadow: 3px 3px var(--wine), 0 0 12px var(--wine);
+  text-shadow: 2px 3px white;
 }
 
-.hero .subtitle {
-  color: var(--bright);
-  letter-spacing: 3px;
-  font-size: 11px;
-  margin: 8px 0;
+.hero p {
+  margin: 8px auto;
+  line-height: 1.7;
 }
 
-.hero .description {
-  color: var(--muted);
-  max-width: 600px;
-  margin: 15px auto;
-  line-height: 1.8;
-}
-
-.hero-sticker {
-  display: inline-block;
-  padding: 5px 12px;
-  border: 1px solid var(--bright);
-  background: var(--wine);
-  color: var(--silver);
-  transform: rotate(-2deg);
+.hero .tagline {
+  color: #a57bb3;
   font-family: 'VT323', monospace;
-  font-size: 18px;
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.hero .intro {
+  max-width: 580px;
+  color: var(--text);
 }
 
 /* NAVIGATION */
@@ -147,26 +139,25 @@ body {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0;
-  background: var(--panel2);
-  border-bottom: 2px solid var(--border);
+  background: var(--blue);
+  border-bottom: 2px solid white;
 }
 
 .nav a {
-  color: var(--silver);
   text-decoration: none;
-  padding: 10px 18px;
-  border-right: 1px solid var(--border);
+  color: #648fa9;
+  padding: 11px 17px;
   font-family: 'VT323', monospace;
-  font-size: 19px;
+  font-size: 20px;
+  border-right: 1px solid white;
 }
 
 .nav a:hover {
-  background: var(--bright);
+  background: var(--pink);
   color: white;
 }
 
-/* MAIN GRID */
+/* MAIN LAYOUT */
 
 .content {
   display: grid;
@@ -182,41 +173,38 @@ body {
   min-width: 0;
 }
 
-/* BOXES */
+/* GENERAL BOXES */
 
 .box {
+  background: white;
   border: 1px solid var(--border);
-  background: var(--panel);
   padding: 12px;
+  box-shadow: 2px 3px 0 #f5d9e7;
   position: relative;
 }
 
 .box-title {
-  background: var(--wine);
-  color: var(--silver);
-  border-bottom: 1px solid var(--bright);
+  background: var(--pink);
+  color: white;
   margin: -12px -12px 12px;
   padding: 6px 9px;
   font-family: 'VT323', monospace;
   font-size: 20px;
-  letter-spacing: 1px;
   display: flex;
   justify-content: space-between;
 }
 
 .box p {
   line-height: 1.7;
+}
+
+strong {
+  color: var(--pink-dark);
+}
+
+.small {
+  font-size: 11px;
   color: var(--muted);
-}
-
-.box strong {
-  color: var(--pink);
-}
-
-.small-label {
-  color: var(--bright);
-  font-size: 10px;
-  letter-spacing: 1px;
 }
 
 /* PROFILE */
@@ -225,81 +213,192 @@ body {
   width: 100%;
   height: 145px;
   object-fit: cover;
-  border: 1px solid var(--border);
-  background: var(--panel2);
-  display: block;
+  background: var(--lavender);
+  border: 3px solid var(--pink-light);
 }
 
 .profile-caption {
   text-align: center;
-  color: var(--pink);
-  font-family: 'Special Elite', cursive;
-  margin-top: 8px;
+  color: var(--pink-dark);
+  font-family: 'Pacifico', cursive;
+  font-size: 15px;
 }
 
-/* STICKERS */
+/* ONLINE STATUS */
+
+.online {
+  display: inline-block;
+  background: var(--green);
+  color: #62835c;
+  padding: 4px 9px;
+  border: 1px solid white;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+}
+
+.online::before {
+  content: "● ";
+}
+
+/* PIXEL STICKERS */
 
 .sticker-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 5px;
+  gap: 6px;
 }
 
 .sticker {
-  border: 1px dashed var(--bright);
-  background: var(--panel2);
-  text-align: center;
   padding: 7px 3px;
+  text-align: center;
+  background: var(--pink-light);
+  border: 1px dashed var(--pink-dark);
+  color: var(--pink-dark);
   font-family: 'VT323', monospace;
-  font-size: 17px;
-  color: var(--silver);
+  font-size: 18px;
 }
 
-.sticker:hover {
-  background: var(--wine);
+.sticker:nth-child(2n) {
+  background: var(--blue);
+  border-color: var(--blue-dark);
+  color: #648fa9;
 }
 
-/* VINYL PLAYER */
+/* WELCOME */
+
+.welcome {
+  padding: 17px;
+  background: #fff1f6;
+  border: 1px solid var(--pink);
+  position: relative;
+}
+
+.welcome h2 {
+  color: var(--pink-dark);
+  font-family: 'Pacifico', cursive;
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 10px;
+}
+
+.welcome p {
+  line-height: 1.9;
+}
+
+.welcome-decoration {
+  float: right;
+  font-size: 40px;
+  color: var(--pink);
+  padding: 5px 10px;
+}
+
+/* AIM MESSENGER */
+
+.aim {
+  border: 2px solid #83b8d9;
+  background: #edf8ff;
+}
+
+.aim-header {
+  background: #9dc9e6;
+  color: white;
+  padding: 7px 10px;
+  font-family: 'VT323', monospace;
+  font-size: 21px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.aim-body {
+  padding: 12px;
+}
+
+.aim-user {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px dashed #b5d5e9;
+  padding-bottom: 10px;
+}
+
+.aim-avatar {
+  width: 45px;
+  height: 45px;
+  background: var(--pink-light);
+  border: 2px solid white;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.aim-message {
+  background: white;
+  border: 1px solid #b5d5e9;
+  padding: 10px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.aim-message strong {
+  color: #6799b8;
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+  background: var(--lavender);
+  border: 2px solid white;
+  padding: 12px;
+  text-align: center;
+}
+
+.music-player .player-title {
+  font-family: 'VT323', monospace;
+  font-size: 21px;
+  color: #8977b7;
+}
 
 .record {
-  width: 125px;
-  height: 125px;
-  margin: 15px auto;
+  width: 105px;
+  height: 105px;
+  margin: 12px auto;
   border-radius: 50%;
-  border: 2px solid #393039;
-  background-color: #111;
+  background-color: #38313d;
   background-image: repeating-radial-gradient(
     circle,
-    #191419 0px,
-    #191419 3px,
-    #292129 4px,
-    #111 5px
+    #38313d 0px,
+    #38313d 3px,
+    #55505c 4px,
+    #28232c 5px
   );
+  border: 3px solid white;
   position: relative;
   animation: spin 8s linear infinite;
 }
 
 .record::after {
-  content: "";
+  content: "♡";
   position: absolute;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--wine);
-  border: 2px solid var(--bright);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
-.now-playing {
-  text-align: center;
-  color: var(--pink);
-  font-family: 'Special Elite', cursive;
+.track-name {
+  color: #7765a6;
+  font-family: 'Courier Prime', monospace;
 }
 
 /* BAND LIST */
@@ -311,47 +410,14 @@ body {
 }
 
 .band-list li {
-  padding: 6px 3px;
+  padding: 6px 2px;
   border-bottom: 1px dotted var(--border);
-  color: var(--muted);
+  color: var(--text);
 }
 
 .band-list li::before {
-  content: "✦ ";
-  color: var(--bright);
-}
-
-.band-list li:hover {
-  color: var(--silver);
-  padding-left: 8px;
-}
-
-/* WELCOME SECTION */
-
-.welcome {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  padding: 17px;
-  position: relative;
-}
-
-.welcome h2 {
-  font-family: 'Cinzel', serif;
-  font-size: 21px;
-  color: var(--pink);
-  margin: 0 0 10px;
-}
-
-.welcome p {
-  line-height: 1.9;
-  color: var(--muted);
-}
-
-.flower {
-  float: right;
-  font-size: 45px;
-  padding: 5px 12px;
-  color: var(--bright);
+  content: "♡ ";
+  color: var(--pink-dark);
 }
 
 /* UPDATES */
@@ -366,51 +432,51 @@ body {
 }
 
 .update-date {
-  color: var(--bright);
-  font-size: 11px;
+  color: var(--pink-dark);
+  font-family: 'VT323', monospace;
+  font-size: 18px;
 }
 
 .update p {
-  margin: 5px 0;
+  margin: 4px 0;
 }
 
-/* ARCHIVE CARDS */
+/* BLOG ENTRIES */
 
-.archive-card {
-  background: var(--panel);
+.blog-entry {
+  background: white;
   border: 1px solid var(--border);
-  margin-top: 12px;
   padding: 13px;
+  margin-top: 12px;
 }
 
-.archive-card h3 {
-  margin: 0 0 10px;
-  color: var(--silver);
-  font-family: 'Cinzel', serif;
-  font-size: 15px;
-  border-bottom: 1px dashed var(--bright);
-  padding-bottom: 7px;
+.blog-entry h3 {
+  color: var(--pink-dark);
+  font-family: 'Pacifico', cursive;
+  font-size: 19px;
+  font-weight: 400;
+  margin: 0 0 7px;
 }
 
-.archive-card p {
-  color: var(--muted);
-  line-height: 1.7;
+.blog-entry p {
+  line-height: 1.8;
+  color: var(--text);
 }
 
-.archive-link {
+.blog-link {
   display: inline-block;
-  margin-top: 5px;
-  padding: 5px 9px;
-  background: var(--wine);
-  border: 1px solid var(--bright);
-  color: var(--silver);
+  padding: 5px 10px;
+  background: var(--pink-light);
+  border: 1px solid var(--pink);
+  color: var(--pink-dark);
   text-decoration: none;
   font-family: 'VT323', monospace;
-  font-size: 17px;
+  font-size: 18px;
 }
 
-.archive-link:hover {
-  background: var(--bright);
+.blog-link:hover {
+  background: var(--pink);
+  color: white;
 }
 
 /* CD COLLECTION */
@@ -418,70 +484,63 @@ body {
 .cd-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 7px;
 }
 
 .cd {
   aspect-ratio: 1;
-  border: 1px solid var(--border);
-  background: var(--panel2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--lavender);
+  border: 2px solid white;
+  outline: 1px solid #c6b8e7;
+  display: grid;
+  place-items: center;
   text-align: center;
-  font-size: 10px;
-  color: var(--silver);
-  padding: 4px;
-  position: relative;
+  padding: 5px;
+  color: #7865a3;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
 }
 
-.cd::before {
-  content: "◉";
-  position: absolute;
-  font-size: 26px;
-  color: var(--bright);
-  opacity: 0.5;
+.cd:nth-child(2n) {
+  background: var(--pink-light);
+  outline-color: var(--pink);
+  color: var(--pink-dark);
 }
 
-.cd span {
-  position: relative;
-  z-index: 1;
-  background: var(--bg);
-  padding: 2px;
-}
-
-/* MINI GUESTBOOK */
+/* GUESTBOOK */
 
 .guestbook {
+  background: var(--pink-light);
+  border: 2px dashed var(--pink);
+  padding: 14px;
   text-align: center;
-  padding: 15px;
-  border: 1px dashed var(--bright);
-  background: var(--wine);
 }
 
 .guestbook h3 {
-  font-family: 'Cinzel', serif;
-  margin: 0 0 8px;
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  color: var(--pink-dark);
+  margin: 0;
 }
 
 .guestbook a {
-  color: var(--silver);
+  color: var(--pink-dark);
   font-family: 'VT323', monospace;
   font-size: 20px;
 }
 
-/* WEBRINGS */
+/* WEBRING */
 
 .webring {
   text-align: center;
-  border: 1px dashed var(--border);
-  padding: 10px;
-  color: var(--muted);
+  background: var(--blue);
+  padding: 12px;
+  color: #648fa9;
+  border: 1px solid white;
 }
 
 .webring a {
-  color: var(--pink);
-  text-decoration: none;
+  color: #648fa9;
 }
 
 /* LINKS */
@@ -490,40 +549,18 @@ a {
   transition: 0.2s;
 }
 
-.text-link {
-  color: var(--pink);
-  text-decoration: underline;
-}
-
-.text-link:hover {
-  color: var(--bright);
-}
-
 /* FOOTER */
 
 footer {
-  background: var(--wine);
-  border-top: 2px solid var(--bright);
-  padding: 15px;
+  background: var(--pink);
+  color: white;
+  padding: 16px;
   text-align: center;
-  color: var(--silver);
-  font-size: 11px;
-  line-height: 2;
+  line-height: 1.9;
+  border-top: 3px solid white;
 }
 
-/* DECORATIVE DETAILS */
-
-.tape {
-  position: absolute;
-  top: -9px;
-  left: 40%;
-  width: 65px;
-  height: 17px;
-  background: rgba(229,229,234,0.17);
-  transform: rotate(-4deg);
-  border-left: 1px dashed var(--muted);
-  border-right: 1px dashed var(--muted);
-}
+/* DECORATIVE */
 
 hr {
   border: none;
@@ -533,13 +570,12 @@ hr {
 
 .pixel {
   font-family: 'VT323', monospace;
-  color: var(--bright);
-  font-size: 18px;
+  font-size: 19px;
+  color: var(--pink-dark);
 }
 
-::selection {
-  background: var(--bright);
-  color: white;
+.bow {
+  color: var(--pink-dark);
 }
 
 /* RESPONSIVE */
@@ -574,15 +610,11 @@ hr {
   }
 
   .hero h1 {
-    font-size: 34px;
+    font-size: 36px;
   }
 
   .nav a {
     padding: 9px 11px;
-  }
-
-  .cd-grid {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -599,344 +631,344 @@ hr {
 
 <body>
 
-<div class="background-stars">
-  <span style="top:5%;left:8%">✦</span>
-  <span style="top:15%;left:90%">✧</span>
-  <span style="top:35%;left:4%">✦</span>
-  <span style="top:55%;left:95%">✧</span>
-  <span style="top:75%;left:12%">✦</span>
-  <span style="top:90%;left:80%">✧</span>
-  <span style="top:45%;left:50%">✦</span>
-</div>
-
 <div class="wrapper">
 
-  <!-- BROWSER BAR -->
+  <!-- TOP BAR -->
 
-  <div class="browser">
-    <span>C:\USERS\JAKARTA\ARCHIVE.EXE</span>
-    <span class="browser-icons">_ □ ✕</span>
+  <div class="window-bar">
+    <span>♡ [YOUR NAME] - INTERNET EXPLORER</span>
+    <div class="window-controls">
+      <span>_</span>
+      <span>□</span>
+      <span>×</span>
+    </div>
   </div>
-
-  <!-- MARQUEE -->
 
   <div class="marquee">
     <span>
-      ✦ WELCOME TO MY DIGITAL DIARY ✦
-      SMASHING PUMPKINS • EVANESCENCE • MUSE • NIRVANA • BLUR •
-      PIERCE THE VEIL • ELDER • GLARE • DEFTONES • RADIOHEAD •
-      ✦ STAY A WHILE ✦
+      ♡ WELCOME TO MY ROOM ♡
+      CURRENTLY LISTENING TO SMASHING PUMPKINS, EVANESCENCE,
+      MUSE, NIRVANA, BLUR, PIERCE THE VEIL, ELDER, GLARE
+      ♡ STAY A WHILE ♡
     </span>
   </div>
 
   <!-- HEADER -->
 
   <header class="hero">
-    <div class="hero-sticker">EST. 2000s WEB REVIVAL</div>
+    <h1>[Your Name]'s Room ♡</h1>
 
-    <h1>[YOUR NAME]</h1>
-
-    <p class="subtitle">
-      PERSONAL ARCHIVE // MUSIC // ART // EVERYTHING ELSE
+    <p class="tagline">
+      personal website // established 2006 // best viewed with music on
     </p>
 
-    <p class="description">
-      A little corner of the internet dedicated to the things I
-      make, collect, listen to, photograph and obsess over.
-      Somewhere between distorted guitars, old photographs
-      and unfinished thoughts.
+    <p class="intro">
+      Welcome to my little corner of the internet!
+      A collection of music, art, photographs, writing,
+      random thoughts and everything in between.
     </p>
 
-    <div class="pixel">✦ currently somewhere between reality &amp; reverb ✦</div>
+    <div class="pixel">
+      ✿ currently online ✿ please say hi! ✿
+    </div>
   </header>
 
   <!-- NAVIGATION -->
 
   <nav class="nav">
-    <a href="#home">HOME</a>
+    <a href="#home">HOME ♡</a>
     <a href="#about">ABOUT</a>
     <a href="#music">MUSIC</a>
     <a href="#gallery">GALLERY</a>
-    <a href="#writing">WRITING</a>
+    <a href="#writing">BLOG</a>
     <a href="#contact">CONTACT</a>
   </nav>
 
-  <!-- MAIN CONTENT -->
+  <!-- PAGE CONTENT -->
 
   <main class="content">
 
-    <!-- LEFT SIDEBAR -->
+    <!-- LEFT COLUMN -->
 
     <aside class="column left-column">
 
       <section class="box">
         <div class="box-title">
-          <span>PROFILE.JPG</span>
-          <span>01</span>
+          <span>MY PROFILE</span>
+          <span>♡</span>
         </div>
 
-        <!-- Replace with your image URL -->
         <img
           class="profile-pic"
-          src="https://placehold.co/300x300/20151c/e5e5ea?text=YOUR+PHOTO"
-          alt="Profile photograph"
+          src="https://placehold.co/300x300/f6a9c8/ffffff?text=YOUR+PHOTO"
+          alt="My profile picture"
         >
 
-        <div class="profile-caption">
-          <p>hello, internet stranger.</p>
-        </div>
+        <p class="profile-caption">hello, it's me! ♡</p>
+
+        <div class="online">ONLINE</div>
 
         <hr>
 
         <p><strong>NAME:</strong> [Your Name]</p>
-        <p><strong>LOCATION:</strong> Jakarta, ID</p>
-        <p><strong>STATUS:</strong> Online-ish</p>
-        <p><strong>LISTENING:</strong> Alternative rock</p>
+        <p><strong>LOCATION:</strong> Jakarta</p>
+        <p><strong>HOBBIES:</strong> Music, art, photography</p>
+        <p><strong>STATUS:</strong> Listening to music</p>
       </section>
 
       <section class="box">
-        <div class="box-title">CURRENT OBSESSIONS</div>
+        <div class="box-title">MY INTERESTS</div>
 
         <ul class="band-list">
-          <li>Music &amp; vinyl collecting</li>
-          <li>35mm photography</li>
+          <li>Alternative rock</li>
+          <li>Photography</li>
           <li>Visual art</li>
-          <li>Writing</li>
-          <li>Film &amp; cinematography</li>
-          <li>Guitar and songwriting</li>
+          <li>Songwriting</li>
+          <li>Film</li>
+          <li>Literature</li>
+          <li>Badminton</li>
         </ul>
       </section>
 
       <section class="box">
-        <div class="box-title">MY LITTLE STAMPS</div>
+        <div class="box-title">MY STICKERS!</div>
 
         <div class="sticker-grid">
-          <div class="sticker">CD-R READY</div>
-          <div class="sticker">NO SKIPS</div>
-          <div class="sticker">ALT ROCK</div>
-          <div class="sticker">1990s KID</div>
-          <div class="sticker">MUSIC ADDICT</div>
-          <div class="sticker">WEB GIRL</div>
+          <div class="sticker">♡ MUSIC</div>
+          <div class="sticker">✿ ART</div>
+          <div class="sticker">CD GIRL</div>
+          <div class="sticker">XOXO</div>
+          <div class="sticker">FILM CAM</div>
+          <div class="sticker">ONLINE!</div>
         </div>
       </section>
 
       <section class="box">
-        <div class="box-title">FIELD NOTES.TXT</div>
+        <div class="box-title">LITTLE THINGS</div>
 
-        <p><strong>GEAR:</strong> Guitar, Bass, Keys</p>
-        <p><strong>MEDIUM:</strong> Ink, Charcoal, Film</p>
-        <p><strong>FUEL:</strong> Coffee &amp; Reverb</p>
-        <p><strong>FAVOURITE TIME:</strong> After dark</p>
+        <p><strong>FAVOURITE COLOUR:</strong> Pink</p>
+        <p><strong>FAVOURITE TIME:</strong> Late night</p>
+        <p><strong>FAVOURITE THING:</strong> Physical CDs</p>
+        <p><strong>FUEL:</strong> Coffee</p>
       </section>
 
       <section class="guestbook">
-        <h3>✦ GUESTBOOK ✦</h3>
-        <p>You've made it this far. Leave a little trace.</p>
+        <h3>♡ GUESTBOOK ♡</h3>
+        <p>Leave me a little message!</p>
         <a href="mailto:you@email.com?subject=Guestbook">
-          SIGN MY GUESTBOOK →
+          SIGN HERE →
         </a>
       </section>
 
     </aside>
 
-    <!-- CENTRE COLUMN -->
+    <!-- MIDDLE COLUMN -->
 
     <section class="column">
 
+      <!-- WELCOME -->
+
       <section class="welcome" id="home">
-        <div class="tape"></div>
+        <div class="welcome-decoration">✿</div>
 
-        <div class="flower">✿</div>
-
-        <h2>Welcome, Web Traveller.</h2>
+        <h2>Welcome, Web Traveller!</h2>
 
         <p>
-          You've stumbled upon my little corner of the internet.
-          Consider this an archive of everything that makes up
-          my rather scattered existence.
+          Hey! Thanks for visiting my website.
+          This is basically my personal little space on the internet,
+          where I keep all the things I love.
         </p>
 
         <p>
-          I'm interested in the intersection of science, music,
-          art and storytelling. Most days you'll find me
-          experimenting with something, writing something
-          unfinished or listening to the same album for the
-          hundredth time.
+          I'm interested in music, art, photography, writing
+          and pretty much anything that catches my attention.
+          You'll find some of my projects, favourite albums,
+          photographs and other random things here.
         </p>
 
         <p>
-          This website is a collection of my projects, interests,
-          photographs, music and other things worth keeping.
-          Nothing particularly organised. That's part of the point.
+          Feel free to explore, look around and maybe
+          leave a message before you go.
         </p>
 
-        <p class="pixel">Thanks for stopping by. Stay a little. ♡</p>
+        <p class="pixel">Hope you have a lovely stay! ♡</p>
+      </section>
+
+      <!-- AIM MESSENGER -->
+
+      <section class="aim">
+        <div class="aim-header">
+          <span>♡ AIM - INSTANT MESSENGER</span>
+          <span>_ □ ×</span>
+        </div>
+
+        <div class="aim-body">
+          <div class="aim-user">
+            <div class="aim-avatar">🎀</div>
+            <div>
+              <strong>[Your Name]</strong>
+              <br>
+              <span class="small">Available · Online now</span>
+            </div>
+          </div>
+
+          <div class="aim-message">
+            <strong>you:</strong>
+            hey!! welcome to my website :D
+            <br>
+            <strong>you:</strong>
+            don't forget to explore everything!
+            <br>
+            <strong>you:</strong>
+            currently listening to the smashing pumpkins ♡
+          </div>
+
+          <p class="small">last seen: probably listening to music</p>
+        </div>
       </section>
 
       <!-- UPDATES -->
 
       <section class="box">
         <div class="box-title">
-          <span>RECENT UPDATES.LOG</span>
-          <span>LIVE</span>
+          <span>WHAT'S NEW? ♡</span>
+          <span>UPDATES</span>
         </div>
 
         <div class="update">
           <span class="update-date">20.12.2026</span>
-          <p>Rebuilding my little corner of the internet.</p>
+          <p>Finally decorating my personal website!</p>
         </div>
 
         <div class="update">
-          <span class="update-date">NEW ENTRY</span>
-          <p>More photographs, music and projects coming soon.</p>
+          <span class="update-date">RECENTLY</span>
+          <p>Adding more photographs and music archives.</p>
         </div>
 
         <div class="update">
           <span class="update-date">CURRENTLY</span>
-          <p>Collecting records and working on new material.</p>
+          <p>Collecting CDs and working on new projects.</p>
         </div>
       </section>
 
-      <!-- MUSIC -->
+      <!-- MUSIC PLAYER -->
 
-      <section class="box" id="music">
-        <div class="box-title">
-          <span>NOW PLAYING // TURNTABLE.WAV</span>
-          <span>33 RPM</span>
-        </div>
+      <section class="music-player" id="music">
+        <div class="player-title">♫ MY LITTLE MUSIC PLAYER ♫</div>
 
         <div class="record"></div>
 
-        <div class="now-playing">
-          SIDE A: LATE NIGHT STATIC
-          <br>
-          <span class="small-label">
-            SHOEGAZE / ALT-ROCK / GRUNGE
-          </span>
+        <div class="track-name">
+          NOW PLAYING: LATE NIGHT STATIC
         </div>
 
-        <hr>
-
-        <p>
-          The soundtrack to this particular corner of the internet.
-          A rotating collection of records, albums and demos.
+        <p class="small">
+          Smashing Pumpkins · Evanescence · Muse · Nirvana
         </p>
 
-        <div class="sticker-grid">
-          <div class="sticker">SIDE A</div>
-          <div class="sticker">SIDE B</div>
-        </div>
+        <p class="pixel">♡ side A / side B ♡</p>
       </section>
 
       <!-- CD COLLECTION -->
 
       <section class="box">
         <div class="box-title">
-          <span>THE CD SHELF // COLLECTION</span>
-          <span>[08]</span>
+          <span>MY CD COLLECTION ♡</span>
+          <span>[09]</span>
         </div>
 
         <div class="cd-grid">
-          <div class="cd"><span>SIAMESE DREAM</span></div>
-          <div class="cd"><span>FALLEN</span></div>
-          <div class="cd"><span>ABsolution</span></div>
-          <div class="cd"><span>NEVERMIND</span></div>
-          <div class="cd"><span>COLLIDE WITH THE SKY</span></div>
-          <div class="cd"><span>BLUR</span></div>
-          <div class="cd"><span>ELDER</span></div>
-          <div class="cd"><span>GLARE</span></div>
-          <div class="cd"><span>MORE SOON</span></div>
+          <div class="cd">SIAMESE DREAM</div>
+          <div class="cd">FALLEN</div>
+          <div class="cd">ABSOULTION</div>
+          <div class="cd">NEVERMIND</div>
+          <div class="cd">BLUR</div>
+          <div class="cd">PIERCE THE VEIL</div>
+          <div class="cd">ELDER</div>
+          <div class="cd">GLARE</div>
+          <div class="cd">MORE SOON</div>
         </div>
 
-        <p class="small-label">
-          A FEW FAVOURITES FROM THE COLLECTION.
-        </p>
+        <p class="small">A few of my favourite records. More coming soon!</p>
       </section>
 
-      <!-- ARCHIVE ENTRIES -->
+      <!-- BLOG -->
 
       <section class="box" id="gallery">
-        <div class="box-title">
-          <span>PERSONAL ARCHIVES</span>
-          <span>INDEX</span>
-        </div>
+        <div class="box-title">MY LITTLE ARCHIVES ✿</div>
 
-        <article class="archive-card">
-          <h3>01. VISUAL DIARY / DARKROOM</h3>
+        <article class="blog-entry">
+          <h3>01. Photography Diary</h3>
           <p>
-            Photographs, film experiments, visual studies,
-            forgotten moments and things worth remembering.
+            Random photographs, film experiments,
+            low-light pictures and little moments
+            I wanted to keep.
           </p>
-          <a class="archive-link" href="#">ENTER GALLERY →</a>
+          <a class="blog-link" href="#">OPEN GALLERY →</a>
         </article>
 
-        <article class="archive-card">
-          <h3>02. ART &amp; SKETCHBOOK</h3>
+        <article class="blog-entry">
+          <h3>02. Art & Sketchbook</h3>
           <p>
-            Drawings, paintings, mixed media, unfinished
-            sketches and experiments with different styles.
+            Drawings, paintings, mixed media
+            and whatever happens to end up on my sketchbook.
           </p>
-          <a class="archive-link" href="#">OPEN SKETCHBOOK →</a>
+          <a class="blog-link" href="#">VIEW MY ART →</a>
         </article>
 
-        <article class="archive-card" id="writing">
-          <h3>03. WRITING ROOM</h3>
+        <article class="blog-entry" id="writing">
+          <h3>03. Writing Room</h3>
           <p>
-            Prose, poetry, essays, personal observations
-            and other things that needed somewhere to go.
+            Poems, essays, prose, personal thoughts
+            and little things I felt like writing.
           </p>
-          <a class="archive-link" href="#">READ THE ARCHIVES →</a>
+          <a class="blog-link" href="#">READ MY BLOG →</a>
         </article>
 
-        <article class="archive-card">
-          <h3>04. SOUND &amp; STAGE</h3>
+        <article class="blog-entry">
+          <h3>04. Music & Performances</h3>
           <p>
-            Guitar recordings, covers, original songs,
-            live performances and musical experiments.
+            Guitar covers, original songs,
+            recordings and live performances.
           </p>
-          <a class="archive-link" href="#">LISTEN HERE →</a>
+          <a class="blog-link" href="#">LISTEN HERE →</a>
         </article>
 
-        <article class="archive-card">
-          <h3>05. STEM &amp; THEORY</h3>
+        <article class="blog-entry">
+          <h3>05. STEM & Projects</h3>
           <p>
-            Research, experiments, academic projects
-            and interesting things I've explored.
+            Academic projects, research,
+            experiments and interesting discoveries.
           </p>
-          <a class="archive-link" href="#">VIEW PROJECTS →</a>
+          <a class="blog-link" href="#">VIEW PROJECTS →</a>
         </article>
       </section>
 
       <section class="webring">
-        <p class="pixel">✦ YOU'VE REACHED THE END ✦</p>
-        <p>Thanks for exploring my little archive.</p>
-        <a href="#home">↑ BACK TO THE TOP ↑</a>
+        <p class="pixel">♡ YOU'VE REACHED THE END! ♡</p>
+        <p>Thanks for visiting my little corner of the internet.</p>
+        <a href="#home">BACK TO TOP ↑</a>
       </section>
 
     </section>
 
-    <!-- RIGHT SIDEBAR -->
+    <!-- RIGHT COLUMN -->
 
     <aside class="column right-column">
 
       <section class="box">
-        <div class="box-title">
-          <span>FEELS.TXT</span>
-          <span>✧</span>
-        </div>
+        <div class="box-title">MY CURRENT MOOD</div>
 
-        <p><strong>MOOD:</strong> Melancholic / Loud</p>
-        <p><strong>WEATHER:</strong> Somewhere cloudy</p>
-        <p><strong>STATUS:</strong> Creating things</p>
+        <p><strong>MOOD:</strong> Pretty good!</p>
+        <p><strong>WEATHER:</strong> Cloudy</p>
+        <p><strong>LISTENING:</strong> Alternative rock</p>
+        <p><strong>DOING:</strong> Making things</p>
 
-        <hr>
-
-        <p class="pixel">CURRENTLY INTO:</p>
-        <p>Old records, late-night walks, distorted guitars and photography.</p>
+        <div class="sticker">♡ ONLINE ♡</div>
       </section>
 
       <section class="box">
-        <div class="box-title">BAND ROTATION</div>
+        <div class="box-title">BANDS I LOVE</div>
 
         <ul class="band-list">
           <li>The Smashing Pumpkins</li>
@@ -955,46 +987,49 @@ hr {
       </section>
 
       <section class="box">
-        <div class="box-title">LITTLE REMINDERS</div>
-
-        <p>✦ Make something.</p>
-        <p>✦ Listen to the whole album.</p>
-        <p>✦ Keep physical copies.</p>
-        <p>✦ Take more photographs.</p>
-        <p>✦ Don't delete the drafts.</p>
-      </section>
-
-      <section class="box">
         <div class="box-title">FAVOURITE THINGS</div>
 
         <div class="sticker-grid">
-          <div class="sticker">VINYL</div>
-          <div class="sticker">FILM</div>
+          <div class="sticker">VINYLS</div>
+          <div class="sticker">CDS</div>
+          <div class="sticker">CAMERAS</div>
+          <div class="sticker">BOOKS</div>
           <div class="sticker">GUITAR</div>
           <div class="sticker">COFFEE</div>
-          <div class="sticker">BOOKS</div>
-          <div class="sticker">ART</div>
         </div>
       </section>
 
       <section class="box">
-        <div class="box-title">WEBRINGS</div>
+        <div class="box-title">RANDOM THOUGHTS</div>
 
-        <div class="webring">
-          <p>Lost somewhere on the internet?</p>
-          <p>
-            <a href="#">← PREV</a>
-            &nbsp; ✦ &nbsp;
-            <a href="#">NEXT →</a>
-          </p>
-          <span class="small-label">INDEPENDENT WEB FOREVER</span>
-        </div>
+        <p>
+          "Everything is better with a soundtrack."
+        </p>
+
+        <hr>
+
+        <p>
+          "Buy the CD. Keep the photographs. Write it down."
+        </p>
       </section>
 
       <section class="guestbook">
-        <h3>LINK EXCHANGE?</h3>
-        <p>Have a cool website?</p>
-        <a href="mailto:you@email.com">GET IN TOUCH ✦</a>
+        <h3>LET'S BE FRIENDS!</h3>
+        <p>Have a website? Let's exchange links!</p>
+        <a href="mailto:you@email.com">EMAIL ME ♡</a>
+      </section>
+
+      <section class="box">
+        <div class="box-title">WEBRING</div>
+
+        <div class="webring">
+          <p>Independent web forever!</p>
+          <p>
+            <a href="#">← PREV</a>
+            ♡
+            <a href="#">NEXT →</a>
+          </p>
+        </div>
       </section>
 
     </aside>
@@ -1004,10 +1039,12 @@ hr {
   <!-- FOOTER -->
 
   <footer id="contact">
-    <div class="pixel">✦ END OF TRANSMISSION ✦</div>
+    <div class="pixel" style="color:white">
+      ♡ END OF TRANSMISSION ♡
+    </div>
 
     <p>
-      SUMMON ME:
+      EMAIL:
       <a href="mailto:you@email.com" style="color:white">
         you@email.com
       </a>
@@ -1018,11 +1055,8 @@ hr {
       <a href="#" style="color:white">@yourhandle</a>
     </p>
 
-    <p>
-      MADE WITH HTML, MUSIC &amp; A LITTLE TOO MUCH COFFEE.
-    </p>
-
-    <p>© 2026 [YOUR NAME] // ARCHIVE.EXE</p>
+    <p>MADE WITH LOVE, MUSIC & TOO MUCH COFFEE.</p>
+    <p>© 2026 [YOUR NAME] ♡</p>
   </footer>
 
 </div>
