@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Your Name] — Portfolio</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #09080a;
+      --card-velvet: #120e12;
+      --wine-dark: #4a0814;
+      --wine-crimson: #9e1b32;
+      --wine-glow: rgba(158, 27, 50, 0.25);
+      --silver-bright: #e5e5ea;
+      --silver-muted: #9898a0;
+      --border-subtle: #271a20;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      max-width: 720px;
+      margin: 60px auto;
+      padding: 0 24px;
+      line-height: 1.7;
+      color: var(--silver-bright);
+      background-color: var(--bg-obsidian);
+      background-image: radial-gradient(circle at 50% 0%, #24070e 0%, var(--bg-obsidian) 65%);
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background: var(--wine-crimson);
+      color: #fff;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin: 0 0 8px 0;
+      color: var(--silver-bright);
+      text-shadow: 0 2px 15px var(--wine-glow);
+    }
+
+    .subtitle {
+      color: var(--wine-crimson);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin: 0 0 16px 0;
+    }
+
+    .bio {
+      color: var(--silver-muted);
+      font-weight: 300;
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .card {
+      background: var(--card-velvet);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--wine-dark);
+      border-radius: 6px;
+      padding: 24px 28px;
+      margin: 24px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--wine-crimson);
+      box-shadow: 0 12px 35px var(--wine-glow);
+    }
+
+    h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      color: var(--silver-bright);
+      margin-top: 0;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 span.symbol {
+      color: var(--wine-crimson);
+      font-size: 1.1rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 12px;
+      color: var(--silver-muted);
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--wine-crimson);
+      font-size: 0.8rem;
+      top: 2px;
+    }
+
+    strong {
+      color: var(--silver-bright);
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--silver-bright);
+      text-decoration: none;
+      border-bottom: 1px solid var(--wine-crimson);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    a:hover {
+      color: #fff;
+      background-color: var(--wine-dark);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      color: var(--silver-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tanisha Pandey</h1>
+    <p class="subtitle">IBDP HL (Physics &bull; Chem &bull; Math) &nbsp;//&nbsp; Musician &nbsp;//&nbsp; Visual Artist &nbsp;//&nbsp; Performer</p>
+    <p class="bio">Based in Jakarta. Decoding the laws of the universe by day; chasing shadows, sound, and stage lights by night. An archive of things I build, capture, and compose.</p>
+  </header>
+
+  <div class="card">
+    <h2><span class="symbol">⚗</span> STEM &amp; Theory</h2>
+    <ul>
+      <li><strong>[Project / IA Title]:</strong> Short 1-sentence summary of what you engineered, tested, or decoded.</li>
+      <li><strong>[Essay / Competition]:</strong> Short 1-sentence summary of your research or theoretical work.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="symbol">☾</span> Visuals &amp; Prose</h2>
+    <ul>
+      <li><strong>Photography:</strong> <a href="[Link to Google Drive / Instagram / Behance]">Enter the Gallery</a> &mdash; Curated frames, low-light studies, and visual storytelling.</li>
+      <li><strong>Art &amp; Sketches:</strong> <a href="[Link]">View the Sketchbook</a> &mdash; Ink, charcoal, and mixed-media pieces.</li>
+      <li><strong>Writing:</strong> <a href="[Link to Substack / Medium / Google Doc]">Read the Archives</a> &mdash; Essays, critical thoughts, and late-night prose.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="symbol">🗡</span> Sound &amp; Stage</h2>
+    <ul>
+      <li><strong>Music (Guitar, Bass, Keys, Vocals):</strong> <a href="[Link to Unlisted YouTube / SoundCloud]">Listen to Recordings</a> &mdash; Demos, covers, and original tracks.</li>
+      <li><strong>Acting &amp; Live Performance:</strong> <a href="[Link to Performance Reel]">Watch the Reel</a> &mdash; Highlights from the stage and spotlight.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div><strong>Summon me:</strong> <a href="mailto:you@email.com">you@email.com</a></div>
+    <div>Instagram: <a href="https://instagram.com" target="_blank">@yourhandle</a></div>
+  </footer>
+
+</body>
+</html>
