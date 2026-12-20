@@ -8,22 +8,26 @@
 
 <style>
 :root {
-  --pink: #ff83bb;
-  --hotpink: #ff3d9a;
-  --lightpink: #ffd6eb;
-  --blue: #91dfff;
-  --electric: #39bfff;
-  --lavender: #cbbaff;
-  --purple: #9576e8;
-  --lime: #c9f77c;
-  --yellow: #fff18b;
-  --black: #17151c;
-  --silver: #e7e9f1;
+  --purple: #9675d6;
+  --deep-purple: #594080;
+  --lavender: #d9cefa;
+  --light-lavender: #eee9ff;
+  --blue: #a9c9f5;
+  --midnight: #25233e;
+  --orange: #f49b55;
+  --sunset: #df7355;
+  --yellow: #ffe18b;
+  --gold: #d8ad51;
+  --green: #a8c98b;
+  --apple: #668e56;
+  --cream: #fff9ed;
+  --silver: #e3e2ec;
+  --pink: #e9a6c8;
+  --black: #211e2a;
   --white: #ffffff;
-  --cream: #fffafd;
-  --text: #494052;
-  --muted: #8f8197;
-  --border: #e6b7d7;
+  --text: #50475e;
+  --muted: #92869f;
+  --border: #c9b9e0;
 }
 
 * {
@@ -33,12 +37,12 @@
 body {
   margin: 0;
   padding: 25px 12px;
-  background-color: #bceaff;
+  background-color: #d7d4f6;
   background-image:
-    radial-gradient(circle, #ffffff 1.5px, transparent 2px),
-    radial-gradient(circle, #f8b9dd 1px, transparent 1.5px);
-  background-size: 35px 35px, 53px 53px;
-  background-position: 0 0, 15px 20px;
+    radial-gradient(circle, white 1.5px, transparent 2px),
+    radial-gradient(circle, #a99be0 1px, transparent 1.5px);
+  background-size: 37px 37px, 59px 59px;
+  background-position: 0 0, 18px 22px;
   color: var(--text);
   font-family: Tahoma, Verdana, Arial, sans-serif;
   font-size: 12px;
@@ -49,20 +53,19 @@ body {
   margin: auto;
   background: var(--cream);
   border: 3px solid white;
-  outline: 2px solid #9c8bbd;
-  box-shadow: 5px 6px 0 rgba(42, 31, 55, .18);
+  outline: 2px solid #9380b9;
+  box-shadow: 5px 6px 0 rgba(42, 31, 55, .2);
 }
 
-/* TOP WINDOWS BAR */
+/* TOP BAR */
 
 .window-bar {
-  background: var(--black);
+  background: var(--midnight);
   color: white;
-  padding: 7px 12px;
+  padding: 8px 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: Tahoma, sans-serif;
   font-weight: bold;
   font-size: 11px;
   letter-spacing: .5px;
@@ -74,8 +77,8 @@ body {
 }
 
 .window-controls span {
-  background: #ded9e9;
-  color: black;
+  background: var(--silver);
+  color: var(--black);
   padding: 2px 7px;
   border: 1px solid white;
 }
@@ -84,8 +87,8 @@ body {
 
 .marquee {
   background: var(--yellow);
-  color: #55456f;
-  padding: 7px;
+  color: var(--deep-purple);
+  padding: 8px;
   overflow: hidden;
   white-space: nowrap;
   border-bottom: 2px solid white;
@@ -107,7 +110,7 @@ body {
 .hero {
   padding: 28px 20px;
   text-align: center;
-  background: var(--pink-light);
+  background: var(--light-lavender);
   border-bottom: 3px dashed white;
 }
 
@@ -117,14 +120,14 @@ body {
   text-transform: uppercase;
   font-size: clamp(35px, 7vw, 60px);
   letter-spacing: -3px;
-  color: var(--hotpink);
+  color: var(--deep-purple);
   margin: 0;
-  text-shadow: 3px 3px white, 5px 5px #b8a0d9;
+  text-shadow: 3px 3px white, 5px 5px var(--purple);
 }
 
 .hero .tagline {
-  color: #62517c;
-  font-family: 'Courier New', monospace;
+  color: var(--deep-purple);
+  font-family: "Courier New", monospace;
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 1px;
@@ -142,22 +145,22 @@ body {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  background: var(--electric);
+  background: var(--purple);
   border-bottom: 3px solid white;
 }
 
 .nav a {
   text-decoration: none;
-  color: var(--black);
+  color: white;
   padding: 11px 17px;
   font-weight: 900;
   font-size: 12px;
-  border-right: 1px solid rgba(255,255,255,.6);
+  border-right: 1px solid rgba(255,255,255,.4);
 }
 
 .nav a:hover {
-  background: var(--hotpink);
-  color: white;
+  background: var(--yellow);
+  color: var(--black);
 }
 
 /* MAIN GRID */
@@ -176,22 +179,21 @@ body {
   min-width: 0;
 }
 
-/* BOXES */
+/* GENERAL BOXES */
 
 .box {
   background: white;
-  border: 1px solid #d9c4e5;
+  border: 1px solid var(--border);
   padding: 12px;
-  box-shadow: 3px 3px 0 #eadcf1;
+  box-shadow: 3px 3px 0 #e5def0;
   position: relative;
 }
 
 .box-title {
-  background: var(--hotpink);
+  background: var(--purple);
   color: white;
   margin: -12px -12px 12px;
   padding: 7px 9px;
-  font-family: Tahoma, sans-serif;
   font-size: 12px;
   font-weight: 900;
   text-transform: uppercase;
@@ -200,62 +202,57 @@ body {
   justify-content: space-between;
 }
 
-/* DIFFERENT HEADER COLOURS */
+/* HEADER PERSONALITIES */
+
+.left-column .box:nth-child(1) .box-title {
+  background: var(--deep-purple);
+}
 
 .left-column .box:nth-child(2) .box-title {
-  background: var(--black);
+  background: var(--apple);
 }
 
 .left-column .box:nth-child(3) .box-title {
-  background: var(--purple);
+  background: var(--sunset);
 }
 
 .left-column .box:nth-child(4) .box-title {
-  background: var(--lime);
-  color: #303b2a;
+  background: var(--silver);
+  color: var(--midnight);
 }
 
 .right-column .box:nth-child(1) .box-title {
-  background: var(--electric);
-  color: #172b42;
+  background: var(--midnight);
 }
 
 .right-column .box:nth-child(2) .box-title {
-  background: var(--black);
+  background: var(--orange);
+  color: var(--black);
 }
 
 .right-column .box:nth-child(3) .box-title {
-  background: var(--hotpink);
+  background: var(--deep-purple);
 }
 
 .right-column .box:nth-child(4) .box-title {
-  background: var(--purple);
+  background: var(--apple);
 }
 
-.right-column .box:nth-child(6) .box-title {
-  background: var(--lime);
-  color: #303b2a;
+.right-column .box:nth-child(5) .box-title {
+  background: var(--silver);
+  color: var(--midnight);
 }
 
-.content > .column:nth-child(2) > .box:nth-of-type(1) .box-title {
-  background: var(--black);
+.column:nth-child(2) > .box:nth-of-type(1) .box-title {
+  background: var(--deep-purple);
 }
 
-.content > .column:nth-child(2) > .box:nth-of-type(2) .box-title {
-  background: var(--electric);
-  color: #172b42;
+.column:nth-child(2) > .box:nth-of-type(3) .box-title {
+  background: var(--sunset);
 }
 
-.content > .column:nth-child(2) > .box:nth-of-type(3) .box-title {
-  background: var(--purple);
-}
-
-.content > .column:nth-child(2) > .box:nth-of-type(4) .box-title {
-  background: var(--hotpink);
-}
-
-.content > .column:nth-child(2) > .box:nth-of-type(5) .box-title {
-  background: var(--black);
+.column:nth-child(2) > .box:nth-of-type(5) .box-title {
+  background: var(--midnight);
 }
 
 .box p {
@@ -263,7 +260,7 @@ body {
 }
 
 strong {
-  color: var(--hotpink);
+  color: var(--deep-purple);
 }
 
 /* PROFILE */
@@ -273,12 +270,12 @@ strong {
   height: 145px;
   object-fit: cover;
   background: var(--lavender);
-  border: 3px solid var(--pink-light);
+  border: 3px solid var(--silver);
 }
 
 .profile-caption {
   text-align: center;
-  color: var(--hotpink);
+  color: var(--deep-purple);
   font-weight: bold;
 }
 
@@ -286,8 +283,8 @@ strong {
 
 .online {
   display: inline-block;
-  background: var(--lime);
-  color: #41552d;
+  background: var(--green);
+  color: #344d2c;
   padding: 5px 9px;
   border: 1px solid white;
   font-weight: bold;
@@ -297,7 +294,7 @@ strong {
   content: "● ";
 }
 
-/* STICKERS */
+/* STAMPS */
 
 .sticker-grid {
   display: grid;
@@ -306,39 +303,38 @@ strong {
 }
 
 .sticker {
-  padding: 8px 3px;
+  padding: 9px 3px;
   text-align: center;
-  background: var(--pink-light);
-  border: 1px dashed var(--hotpink);
-  color: #b83c7c;
+  background: var(--lavender);
+  border: 1px dashed var(--purple);
+  color: var(--deep-purple);
   font-weight: 900;
   font-size: 10px;
 }
 
 .sticker:nth-child(2n) {
-  background: var(--blue);
-  border-color: var(--electric);
-  color: #246b94;
+  background: var(--yellow);
+  border-color: var(--gold);
+  color: #72521e;
 }
 
 .sticker:nth-child(3n) {
-  background: var(--yellow);
-  border-color: #d6b942;
-  color: #806c20;
+  background: var(--green);
+  border-color: var(--apple);
+  color: #344d2c;
 }
 
 /* WELCOME */
 
 .welcome {
   padding: 17px;
-  background: #fff0f8;
-  border: 2px solid var(--pink);
+  background: var(--light-lavender);
+  border: 2px solid var(--purple);
   position: relative;
 }
 
 .welcome h2 {
-  color: var(--hotpink);
-  font-family: Tahoma, sans-serif;
+  color: var(--deep-purple);
   font-weight: 900;
   font-size: 20px;
   margin: 0 0 10px;
@@ -351,18 +347,18 @@ strong {
 .welcome-decoration {
   float: right;
   font-size: 39px;
-  color: var(--hotpink);
+  color: var(--purple);
 }
 
 /* AIM MESSENGER */
 
 .aim {
-  border: 2px solid #79a9da;
-  background: #edf7ff;
+  border: 2px solid #829ed1;
+  background: #edf4ff;
 }
 
 .aim-header {
-  background: #347cc0;
+  background: #455b9c;
   color: white;
   padding: 8px 10px;
   font-weight: bold;
@@ -378,14 +374,14 @@ strong {
   display: flex;
   gap: 10px;
   align-items: center;
-  border-bottom: 1px dashed #b5d5e9;
+  border-bottom: 1px dashed #b5c9e9;
   padding-bottom: 10px;
 }
 
 .aim-avatar {
   width: 45px;
   height: 45px;
-  background: var(--pink-light);
+  background: var(--yellow);
   border: 2px solid white;
   display: grid;
   place-items: center;
@@ -394,14 +390,14 @@ strong {
 
 .aim-message {
   background: white;
-  border: 1px solid #b5d5e9;
+  border: 1px solid #b5c9e9;
   padding: 10px;
   margin-top: 10px;
   line-height: 1.8;
 }
 
 .aim-message strong {
-  color: #347cc0;
+  color: #455b9c;
 }
 
 /* MUSIC PLAYER */
@@ -416,7 +412,7 @@ strong {
 .music-player .player-title {
   font-weight: 900;
   font-size: 14px;
-  color: #55438c;
+  color: var(--deep-purple);
 }
 
 .record {
@@ -438,7 +434,7 @@ strong {
 }
 
 .record::after {
-  content: "♡";
+  content: "★";
   position: absolute;
   top: 50%;
   left: 50%;
@@ -446,7 +442,7 @@ strong {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--hotpink);
+  background: var(--orange);
   color: white;
   display: grid;
   place-items: center;
@@ -457,8 +453,8 @@ strong {
 }
 
 .track-name {
-  color: #51427e;
-  font-family: 'Courier New', monospace;
+  color: var(--deep-purple);
+  font-family: "Courier New", monospace;
   font-weight: bold;
 }
 
@@ -472,12 +468,12 @@ strong {
 
 .band-list li {
   padding: 6px 2px;
-  border-bottom: 1px dotted #e8c6dc;
+  border-bottom: 1px dotted var(--border);
 }
 
 .band-list li::before {
   content: "★ ";
-  color: var(--hotpink);
+  color: var(--orange);
 }
 
 /* UPDATES */
@@ -492,63 +488,13 @@ strong {
 }
 
 .update-date {
-  color: var(--purple);
-  font-family: 'Courier New', monospace;
+  color: var(--sunset);
+  font-family: "Courier New", monospace;
   font-weight: bold;
 }
 
 .update p {
   margin: 5px 0;
-}
-
-/* BLOG ENTRIES */
-
-.blog-entry {
-  background: white;
-  border: 1px solid var(--border);
-  padding: 13px;
-  margin-top: 12px;
-}
-
-.blog-entry:nth-child(2) {
-  background: #effaff;
-}
-
-.blog-entry:nth-child(3) {
-  background: #fff0f7;
-}
-
-.blog-entry:nth-child(4) {
-  background: #f2eeff;
-}
-
-.blog-entry:nth-child(5) {
-  background: #f4ffeb;
-}
-
-.blog-entry h3 {
-  color: var(--hotpink);
-  font-weight: 900;
-  font-size: 14px;
-  margin: 0 0 8px;
-}
-
-.blog-entry p {
-  line-height: 1.8;
-}
-
-.blog-link {
-  display: inline-block;
-  padding: 6px 10px;
-  background: var(--black);
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 10px;
-}
-
-.blog-link:hover {
-  background: var(--hotpink);
 }
 
 /* CD COLLECTION */
@@ -563,45 +509,95 @@ strong {
   aspect-ratio: 1;
   background: var(--lavender);
   border: 2px solid white;
-  outline: 1px solid #a994da;
+  outline: 1px solid var(--purple);
   display: grid;
   place-items: center;
   text-align: center;
   padding: 5px;
-  color: #57418d;
+  color: var(--deep-purple);
   font-weight: 900;
   font-size: 9px;
 }
 
 .cd:nth-child(2n) {
-  background: var(--pink-light);
-  outline-color: var(--hotpink);
-  color: #b83c7c;
+  background: var(--yellow);
+  outline-color: var(--gold);
+  color: #72521e;
 }
 
 .cd:nth-child(3n) {
-  background: var(--blue);
-  outline-color: var(--electric);
-  color: #246b94;
+  background: var(--green);
+  outline-color: var(--apple);
+  color: #344d2c;
+}
+
+/* BLOG ENTRIES */
+
+.blog-entry {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 13px;
+  margin-top: 12px;
+}
+
+.blog-entry:nth-child(2) {
+  background: #f0ecff;
+}
+
+.blog-entry:nth-child(3) {
+  background: #fff5df;
+}
+
+.blog-entry:nth-child(4) {
+  background: #eef5e9;
+}
+
+.blog-entry:nth-child(5) {
+  background: #fff0e6;
+}
+
+.blog-entry h3 {
+  color: var(--deep-purple);
+  font-weight: 900;
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.blog-entry p {
+  line-height: 1.8;
+}
+
+.blog-link {
+  display: inline-block;
+  padding: 6px 10px;
+  background: var(--midnight);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.blog-link:hover {
+  background: var(--sunset);
 }
 
 /* GUESTBOOK */
 
 .guestbook {
   background: var(--yellow);
-  border: 2px dashed #d9bd57;
+  border: 2px dashed var(--gold);
   padding: 14px;
   text-align: center;
 }
 
 .guestbook h3 {
   font-weight: 900;
-  color: #887027;
+  color: #72521e;
   margin: 0;
 }
 
 .guestbook a {
-  color: #68521b;
+  color: #72521e;
   font-weight: bold;
 }
 
@@ -611,31 +607,31 @@ strong {
   text-align: center;
   background: var(--blue);
   padding: 12px;
-  color: #246b94;
+  color: #354e7e;
   border: 1px solid white;
 }
 
 .webring a {
-  color: #246b94;
+  color: #354e7e;
   font-weight: bold;
 }
 
 /* FOOTER */
 
 footer {
-  background: var(--black);
+  background: var(--midnight);
   color: white;
   padding: 17px;
   text-align: center;
   line-height: 1.9;
-  border-top: 4px solid var(--hotpink);
+  border-top: 4px solid var(--orange);
 }
 
 footer a {
-  color: var(--pink);
+  color: var(--yellow);
 }
 
-/* DECORATIVE DETAILS */
+/* DETAILS */
 
 hr {
   border: none;
@@ -644,40 +640,15 @@ hr {
 }
 
 .pixel {
-  font-family: 'Courier New', monospace;
+  font-family: "Courier New", monospace;
   font-weight: bold;
-  color: var(--purple);
+  color: var(--deep-purple);
   font-size: 12px;
 }
 
 .small {
   font-size: 10px;
   color: var(--muted);
-}
-
-/* BACKGROUND DECORATIONS */
-
-body::before {
-  content: "★  ♡  ✦  ★";
-  position: fixed;
-  top: 10px;
-  left: 12px;
-  color: var(--hotpink);
-  font-size: 18px;
-  font-weight: bold;
-  pointer-events: none;
-  z-index: -1;
-}
-
-body::after {
-  content: "♡  ★  ✧";
-  position: fixed;
-  bottom: 10px;
-  right: 12px;
-  color: #8065b9;
-  font-size: 20px;
-  pointer-events: none;
-  z-index: -1;
 }
 
 /* RESPONSIVE */
@@ -735,6 +706,8 @@ body::after {
 
 <div class="wrapper">
 
+  <!-- TOP BAR -->
+
   <div class="window-bar">
     <span>★ [YOUR NAME] - INTERNET EXPLORER</span>
     <div class="window-controls">
@@ -753,6 +726,8 @@ body::after {
     </span>
   </div>
 
+  <!-- HEADER -->
+
   <header class="hero">
     <h1>[Your Name]'s Room ★</h1>
     <p class="tagline">
@@ -766,6 +741,8 @@ body::after {
     <div class="pixel">✦ CURRENTLY ONLINE ✦ PLEASE SAY HI! ✦</div>
   </header>
 
+  <!-- NAVIGATION -->
+
   <nav class="nav">
     <a href="#home">HOME ★</a>
     <a href="#about">ABOUT</a>
@@ -775,13 +752,15 @@ body::after {
     <a href="#contact">CONTACT</a>
   </nav>
 
+  <!-- CONTENT -->
+
   <main class="content">
 
     <!-- LEFT COLUMN -->
 
     <aside class="column left-column">
 
-      <section class="box">
+      <section class="box" id="about">
         <div class="box-title">
           <span>MY PROFILE</span>
           <span>01</span>
@@ -789,11 +768,11 @@ body::after {
 
         <img
           class="profile-pic"
-          src="https://placehold.co/300x300/ff83bb/ffffff?text=YOUR+PHOTO"
+          src="https://placehold.co/300x300/d9cefa/594080?text=YOUR+PHOTO"
           alt="Profile picture"
         >
 
-        <p class="profile-caption">hello, it's me! ♡</p>
+        <p class="profile-caption">hello, it's me! ★</p>
         <div class="online">ONLINE</div>
 
         <hr>
@@ -806,6 +785,7 @@ body::after {
 
       <section class="box">
         <div class="box-title">BAND ROTATION</div>
+
         <ul class="band-list">
           <li>The Smashing Pumpkins</li>
           <li>Evanescence</li>
@@ -823,9 +803,10 @@ body::after {
 
       <section class="box">
         <div class="box-title">MY LITTLE STAMPS</div>
+
         <div class="sticker-grid">
-          <div class="sticker">♡ MUSIC</div>
-          <div class="sticker">★ ART</div>
+          <div class="sticker">★ MUSIC</div>
+          <div class="sticker">ART CLUB</div>
           <div class="sticker">CD GIRL</div>
           <div class="sticker">XOXO</div>
           <div class="sticker">FILM CAM</div>
@@ -835,14 +816,15 @@ body::after {
 
       <section class="box">
         <div class="box-title">LITTLE THINGS</div>
-        <p><strong>FAVOURITE COLOUR:</strong> Pink</p>
+
+        <p><strong>FAVOURITE COLOUR:</strong> Purple</p>
         <p><strong>FAVOURITE TIME:</strong> Late night</p>
         <p><strong>FAVOURITE THING:</strong> Physical CDs</p>
         <p><strong>FUEL:</strong> Coffee</p>
       </section>
 
       <section class="guestbook">
-        <h3>♡ GUESTBOOK ♡</h3>
+        <h3>★ GUESTBOOK ★</h3>
         <p>Leave me a little message!</p>
         <a href="mailto:you@email.com?subject=Guestbook">
           SIGN HERE →
@@ -856,7 +838,8 @@ body::after {
     <section class="column">
 
       <section class="welcome" id="home">
-        <div class="welcome-decoration">✿</div>
+        <div class="welcome-decoration">✦</div>
+
         <h2>Welcome, Web Traveller!</h2>
 
         <p>
@@ -877,10 +860,10 @@ body::after {
           leave a message before you go.
         </p>
 
-        <p class="pixel">Hope you have a lovely stay! ♡</p>
+        <p class="pixel">Hope you have a lovely stay! ★</p>
       </section>
 
-      <!-- AIM -->
+      <!-- AIM MESSENGER -->
 
       <section class="aim">
         <div class="aim-header">
@@ -890,7 +873,7 @@ body::after {
 
         <div class="aim-body">
           <div class="aim-user">
-            <div class="aim-avatar">🎀</div>
+            <div class="aim-avatar">✦</div>
             <div>
               <strong>[Your Name]</strong>
               <br>
@@ -903,7 +886,7 @@ body::after {
             <br>
             <strong>you:</strong> don't forget to explore everything!
             <br>
-            <strong>you:</strong> currently listening to the smashing pumpkins ♡
+            <strong>you:</strong> currently listening to the smashing pumpkins ★
           </div>
 
           <p class="small">last seen: probably listening to music</p>
@@ -934,14 +917,22 @@ body::after {
         </div>
       </section>
 
-      <!-- MUSIC -->
+      <!-- MUSIC PLAYER -->
 
       <section class="music-player" id="music">
         <div class="player-title">♫ MY LITTLE MUSIC PLAYER ♫</div>
+
         <div class="record"></div>
-        <div class="track-name">NOW PLAYING: LATE NIGHT STATIC</div>
-        <p class="small">Smashing Pumpkins · Evanescence · Muse · Nirvana</p>
-        <p class="pixel">♡ SIDE A / SIDE B ♡</p>
+
+        <div class="track-name">
+          NOW PLAYING: LATE NIGHT STATIC
+        </div>
+
+        <p class="small">
+          Smashing Pumpkins · Evanescence · Muse · Nirvana
+        </p>
+
+        <p class="pixel">★ SIDE A / SIDE B ★</p>
       </section>
 
       <!-- CD COLLECTION -->
@@ -955,7 +946,7 @@ body::after {
         <div class="cd-grid">
           <div class="cd">SIAMESE DREAM</div>
           <div class="cd">FALLEN</div>
-          <div class="cd">ABSOULTION</div>
+          <div class="cd">ABSOLUTION</div>
           <div class="cd">NEVERMIND</div>
           <div class="cd">BLUR</div>
           <div class="cd">PIERCE THE VEIL</div>
@@ -1019,7 +1010,7 @@ body::after {
       </section>
 
       <section class="webring">
-        <p class="pixel">♡ YOU'VE REACHED THE END! ♡</p>
+        <p class="pixel">★ YOU'VE REACHED THE END! ★</p>
         <p>Thanks for visiting my little corner of the internet.</p>
         <a href="#home">BACK TO TOP ↑</a>
       </section>
@@ -1032,15 +1023,18 @@ body::after {
 
       <section class="box">
         <div class="box-title">MY CURRENT MOOD</div>
+
         <p><strong>MOOD:</strong> Pretty good!</p>
         <p><strong>WEATHER:</strong> Cloudy</p>
         <p><strong>LISTENING:</strong> Alternative rock</p>
         <p><strong>DOING:</strong> Making things</p>
-        <div class="sticker">♡ ONLINE ♡</div>
+
+        <div class="sticker">★ ONLINE ★</div>
       </section>
 
       <section class="box">
         <div class="box-title">FAVOURITE THINGS</div>
+
         <div class="sticker-grid">
           <div class="sticker">VINYLS</div>
           <div class="sticker">CDS</div>
@@ -1053,24 +1047,28 @@ body::after {
 
       <section class="box">
         <div class="box-title">RANDOM THOUGHTS</div>
+
         <p>"Everything is better with a soundtrack."</p>
+
         <hr>
+
         <p>"Buy the CD. Keep the photographs. Write it down."</p>
       </section>
 
       <section class="guestbook">
         <h3>LET'S BE FRIENDS!</h3>
         <p>Have a website? Let's exchange links!</p>
-        <a href="mailto:you@email.com">EMAIL ME ♡</a>
+        <a href="mailto:you@email.com">EMAIL ME ★</a>
       </section>
 
       <section class="box">
         <div class="box-title">WEBRING</div>
+
         <div class="webring">
           <p>Independent web forever!</p>
           <p>
             <a href="#">← PREV</a>
-            ♡
+            ★
             <a href="#">NEXT →</a>
           </p>
         </div>
@@ -1080,8 +1078,10 @@ body::after {
 
   </main>
 
+  <!-- FOOTER -->
+
   <footer id="contact">
-    <div class="pixel" style="color:#ff83bb">
+    <div class="pixel" style="color:#ffe18b">
       ★ END OF TRANSMISSION ★
     </div>
 
@@ -1096,7 +1096,7 @@ body::after {
     </p>
 
     <p>MADE WITH LOVE, MUSIC & TOO MUCH COFFEE.</p>
-    <p>© 2026 [YOUR NAME] ♡</p>
+    <p>© 2026 [YOUR NAME] ★</p>
   </footer>
 
 </div>
